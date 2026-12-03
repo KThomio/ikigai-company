@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IKIGAI COMPANY | Mini Site Oficial &amp; Conexão NFC</title>
-  <meta name="description" content="Central digital oficial da IKIGAI COMPANY conectada por NFC. Acesse WhatsApp comercial, produtos da linha Ikigai Connect, soluções web e automações.">
+  <meta name="description" content="Central digital oficial da IKIGAI COMPANY conectada por NFC. Acesse Totem NFC, Connect Card, Mini Site R$ 69,90/mês sem implementação, Landing Pages 3D, Automação de Instagram e Vídeos Comerciais.">
   <meta name="theme-color" content="#0D0E11">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon.png">
@@ -48,6 +48,10 @@
       --ik-steel: #8C919C;
     }
     *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
     body {
       margin: 0;
       min-height: 100vh;
@@ -63,6 +67,14 @@
       z-index: 1;
       opacity: 0.024;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .ik-live-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #10B981;
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
     }
     .ik-btn-primary {
       display: inline-flex;
@@ -151,6 +163,7 @@
         rel="noopener noreferrer"
         class="ik-btn-primary w-full text-center"
       >
+        <span class="ik-live-dot" aria-hidden="true"></span>
         <span>Falar no WhatsApp Agora</span>
         <span aria-hidden="true">→</span>
       </a>
@@ -158,61 +171,48 @@
 
     <!-- Lista de Links Comerciais -->
     <div class="space-y-2.5">
-      <!-- 0. Combos Promocionais em Destaque -->
-      <a href="index.html#combos" class="ik-btn-block !bg-white/10 !border-ik-platinum/40">
+      <!-- 0. Catálogo Completo -->
+      <a href="index.html#catalogo" class="ik-btn-block !bg-white/10 !border-ik-platinum/40">
         <div class="text-left min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-2">
             <span class="font-display font-bold text-sm text-ik-platinum leading-tight">
-              Combos Promocionais (NFC + Mini Site)
+              Catálogo Completo &amp; Preços
             </span>
-            <span class="font-mono text-[9px] uppercase px-1.5 py-0.5 bg-ik-platinum text-ik-obsidian font-bold shrink-0">Mais Vendidos</span>
+            <span class="font-mono text-[9px] uppercase px-1.5 py-0.5 bg-ik-platinum text-ik-obsidian font-bold shrink-0">Atualizado</span>
           </div>
           <span class="text-[11px] text-ik-silver block mt-0.5">
-            A partir de R$ 199,90 — Economize contratando no combo
+            NFC, Mini Site, Landing Pages 3D, Automação e Vídeos
           </span>
         </div>
         <span class="font-mono text-xs text-ik-platinum shrink-0">↗</span>
       </a>
 
-      <!-- 1. Linha Ikigai Connect -->
-      <a href="index.html#ikigai-connect" class="ik-btn-block">
-        <div class="text-left">
+      <!-- 1. Totem Personalizado NFC -->
+      <a
+        href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Quero%20pedir%20o%20Totem%20Personalizado%20NFC%2015x10%20cm%20(R$%20120,00)."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ik-btn-block"
+      >
+        <div class="text-left min-w-0">
           <span class="font-display font-bold text-sm text-ik-platinum block leading-tight">
-            Linha Ikigai Connect (NFC)
+            Totem Personalizado NFC (15×10 cm)
           </span>
           <span class="text-[11px] text-ik-steel block mt-0.5">
-            Etiquetas adesivas inteligentes por aproximação
+            Acrílico de balcão personalizado · R$ 120,00
           </span>
         </div>
         <span class="font-mono text-xs text-ik-silver shrink-0">01 ↗</span>
       </a>
 
-      <!-- 2. Placa Google & Totem Acrílico -->
-      <a
-        href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20Placa%20Google%20ou%20Totem%20Acr%C3%ADlico%20NFC."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="ik-btn-block"
-      >
-        <div class="text-left">
-          <span class="font-display font-bold text-sm text-ik-platinum block leading-tight">
-            Placa Google &amp; Totem Acrílico
-          </span>
-          <span class="text-[11px] text-ik-steel block mt-0.5">
-            Avaliações 5 estrelas e balcão interativo
-          </span>
-        </div>
-        <span class="font-mono text-xs text-ik-silver shrink-0">02 ↗</span>
-      </a>
-
-      <!-- 3. Connect Card -->
+      <!-- 2. Connect Card -->
       <a
         href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Quero%20pedir%20o%20Connect%20Card%20%E2%80%94%20Cart%C3%A3o%20Digital%20NFC%20(R$%2079,90)."
         target="_blank"
         rel="noopener noreferrer"
         class="ik-btn-block"
       >
-        <div class="text-left">
+        <div class="text-left min-w-0">
           <span class="font-display font-bold text-sm text-ik-platinum block leading-tight">
             Connect Card (Cartão NFC)
           </span>
@@ -220,69 +220,74 @@
             PVC adesivado personalizado · R$ 79,90
           </span>
         </div>
+        <span class="font-mono text-xs text-ik-silver shrink-0">02 ↗</span>
+      </a>
+
+      <!-- 3. Mini Site Profissional -->
+      <a
+        href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Quero%20assinar%20o%20Mini%20Site%20Profissional%20por%20R$%2069,90/m%C3%AAs%20(zero%20implementa%C3%A7%C3%A3o)."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ik-btn-block"
+      >
+        <div class="text-left min-w-0">
+          <span class="font-display font-bold text-sm text-ik-platinum block leading-tight">
+            Mini Site Profissional
+          </span>
+          <span class="text-[11px] text-ik-steel block mt-0.5">
+            R$ 69,90/mês · Zero taxa de implementação
+          </span>
+        </div>
         <span class="font-mono text-xs text-ik-silver shrink-0">03 ↗</span>
       </a>
 
-      <!-- 4. Landing Pages & Mini Sites -->
-      <a href="index.html#solucoes-digitais" class="ik-btn-block">
-        <div class="text-left">
+      <!-- 4. Landing Pages & Sites 3D -->
+      <a href="demos/studio-3d.html" class="ik-btn-block">
+        <div class="text-left min-w-0">
           <span class="font-display font-bold text-sm text-ik-platinum block leading-tight">
-            Landing Pages &amp; Mini Sites
+            Landing Pages &amp; Demos 3D ao Vivo
           </span>
           <span class="text-[11px] text-ik-steel block mt-0.5">
-            Páginas de alta conversão para seu negócio
+            Essencial a partir de R$ 599 · Sites 3D sob consulta
           </span>
         </div>
         <span class="font-mono text-xs text-ik-silver shrink-0">04 ↗</span>
       </a>
 
-      <!-- 5. Automações de Processos -->
+      <!-- 5. Automação de Instagram & Processos -->
       <a
-        href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20Automa%C3%A7%C3%B5es%20de%20Processos%20e%20Atendimento."
+        href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Quero%20conhecer%20a%20Automa%C3%A7%C3%A3o%20de%20Instagram%20e%20Automa%C3%A7%C3%B5es%20de%20Processos%20(Sob%20Consulta)."
         target="_blank"
         rel="noopener noreferrer"
         class="ik-btn-block"
       >
-        <div class="text-left">
+        <div class="text-left min-w-0">
           <span class="font-display font-bold text-sm text-ik-platinum block leading-tight">
-            Automações de Atendimento
+            Automação de Instagram &amp; Processos
           </span>
           <span class="text-[11px] text-ik-steel block mt-0.5">
-            Agilidade na resposta e organização de pedidos
+            Criação, aprovação em 1 clique e postagem · Sob consulta
           </span>
         </div>
         <span class="font-mono text-xs text-ik-silver shrink-0">05 ↗</span>
       </a>
 
-      <!-- 6. Motion Design & Vídeos Animados -->
+      <!-- 6. Vídeos Comerciais -->
       <a
-        href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20Motion%20Design%20para%20minha%20marca."
+        href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20V%C3%ADdeos%20Comerciais."
         target="_blank"
         rel="noopener noreferrer"
         class="ik-btn-block"
       >
-        <div class="text-left">
+        <div class="text-left min-w-0">
           <span class="font-display font-bold text-sm text-ik-platinum block leading-tight">
-            Motion Design &amp; Vídeos Animados
+            Vídeos Comerciais
           </span>
           <span class="text-[11px] text-ik-steel block mt-0.5">
-            Animações de logotipo e vídeos sob consulta
+            Anúncios, Reels e vídeos de marca · Sob consulta
           </span>
         </div>
         <span class="font-mono text-xs text-ik-silver shrink-0">06 ↗</span>
-      </a>
-
-      <!-- 6. Site Institucional Completo -->
-      <a href="index.html" class="ik-btn-block !bg-ik-obsidian border-white/20">
-        <div class="text-left">
-          <span class="font-display font-bold text-sm text-ik-platinum block leading-tight">
-            Acessar Site Institucional Completo
-          </span>
-          <span class="text-[11px] text-ik-steel block mt-0.5">
-            Conheça todas as soluções e cases da empresa
-          </span>
-        </div>
-        <span class="font-mono text-xs text-ik-platinum shrink-0">↗</span>
       </a>
     </div>
 
@@ -292,7 +297,7 @@
         IKIGAI COMPANY · +55 11 94375-8597
       </p>
       <p class="text-[10px] text-ik-silver/60 m-0">
-        Tecnologia NFC e Engenharia Digital
+        Tecnologia NFC e Soluções Digitais
       </p>
     </div>
   </main>

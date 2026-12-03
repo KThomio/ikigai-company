@@ -1,13 +1,11 @@
 # STATE — IKIGAI COMPANY
 
-- **Fase:** V6.0 concluída — Motor Comercial & Prospecção B2B 100% operacional.
-- **Fase 1 (Estúdio Remotion — 2 Vídeos Comerciais 9:16 @ 60fps):**
-  - Locução Neural PT-BR (`pt-BR-AntonioNeural` via `edge-tts` / 10 faixas de áudio por ato sincronizadas).
-  - `comercial-01-nfc.mp4` (4.2 MB): Linha Física NFC (Placa Google R$ 80, Totem 15x10 R$ 120, Connect Card CR80 R$ 79,90, Etiquetas 7x4 R$ 91,20/R$ 150) e Combos Promocionais a partir de R$ 199,90.
-  - `comercial-02-digital.mp4` (2.3 MB): Soluções Digitais (Mini Sites R$ 299, Landing Pages R$ 599, Motion Design e Automações de Processos WhatsApp).
-- **Fase 2 (Motor de Prospecção Google Maps + Robô SDR WhatsApp Chip Secundário):**
-  - `sales-engine/scraper-gmaps.js`: Extrator Google Maps com classificador automático de dor e oferta (`OFERTA_NFC` vs `OFERTA_DIGITAL`).
-  - `sales-engine/whatsapp-sdr-bot.js`: Bot para Chip Secundário com cadência anti-ban (45s–120s), limite diário de 25 disparos e simulação "digitando".
-  - `sales-engine/sdr-brain.js`: IA consultiva alimentada pelo `brand.json` com Handoff automático de fechamento para o WhatsApp principal do Diretor (`5511943758597`).
-  - `sales-engine/server.js` + `dashboard/`: Painel Web Local 0px Obsidian & Platinum rodando na porta 4000.
-- **Auditoria de Qualidade:** Validado no Chrome Headless em 1440px e 375px (`audit-desktop-1440px.png` e `audit-mobile-375px.png`), zero erros de console e 100% alinhado ao `brand.json`.
+- **Fase:** V7.0 concluída — Catálogo Mobile-First, Nova Precificação & Vitrine 3D Interativa.
+- **Catálogo Mobile & Desktop (`index.html` + `lp/index.html`):**
+  - Barra fixa de categorias (`Tudo`, `NFC`, `Mini Site`, `Sites & 3D`, `Automação`, `Vídeos Comerciais`) + Ficha de Detalhes Interativa (`#catalog-drawer`).
+  - **NFC:** Totem Personalizado NFC 15×10 cm (`R$ 120,00` c/ vídeo real), Connect Card NFC (`R$ 79,90`) e faixa *Outros projetos NFC sob consulta* (Placa Google e combos antigos removidos 100%).
+  - **Mini Site:** `R$ 69,90/mês` com **Zero Implementação (`R$ 0`)**, hospedagem e integração NFC inclusas.
+  - **Sites & 3D:** Landing Page Essencial (`A partir de R$ 599,00`) + Vitrine 3D leve com 2 demos interativas isoladas (`demos/studio-3d.html` 19.34 KB e `demos/atelier-spatial.html` 12.94 KB).
+  - **Automações & Vídeos:** Exemplo completo de Automação de Instagram (3 etapas) + Automações WhatsApp (`Sob Consulta`) e **Vídeos Comerciais** (`Sob Consulta`).
+- **Performance 4G:** 7 imagens principais convertidas para WebP (`~6.64 MB` → `~335 KB`, redução de ~95%) com `<picture>` fallback.
+- **QA Headless Chrome:** Validado em `1440×900` e `375×812` nas 4 páginas (`index.html`, `mini-site.html`, `studio-3d.html`, `atelier-spatial.html`) com **0 erros de console**, **0 HTTP 404**, **0 imagens quebradas** e **0 overflow horizontal**.

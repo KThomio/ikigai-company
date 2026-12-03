@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 3D // Atelier Spatial Scrollytelling — IKIGAI COMPANY</title>
+  <meta name="description" content="Demonstração de Landing Page Spatial 3D com profundidade no scroll e camadas interativas — IKIGAI COMPANY.">
+  <meta name="theme-color" content="#0D0E11">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D0E11;
+      --surface: #13151A;
+      --border: rgba(234, 236, 239, 0.16);
+      --text: #EAECEF;
+      --muted: #9BA0AA;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: clip;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+    .grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(13, 14, 17, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 8px 12px; border-radius: 0px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid var(--border); transition: 0.2s ease; white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .btn { padding: 10px 16px; font-size: 12px; gap: 8px; }
+    }
+    .btn-ghost { background: rgba(28, 31, 38, 0.65); color: var(--text); }
+    .btn-ghost:hover { border-color: rgba(234, 236, 239, 0.45); background: rgba(234, 236, 239, 0.08); }
+    .btn-primary {
+      background: linear-gradient(135deg, #F2F4F8 0%, #D2D6DE 55%, #BCC2CC 100%);
+      color: #0D0E11; border-color: transparent;
+    }
+    .btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 8px;
+    }
+    .topbar .badge { display: none; }
+    @media (min-width: 640px) { .topbar .badge { display: inline-flex; } }
+    .dot-live { width: 7px; height: 7px; background: #10B981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.8); }
+
+    .hero {
+      max-width: 1120px; margin: 0 auto; padding: 36px 16px 40px; position: relative; z-index: 5;
+      perspective: 1100px;
+    }
+    .spatial-card {
+      position: relative;
+      border: 1px solid var(--border);
+      background: radial-gradient(75% 75% at 75% 25%, rgba(234, 236, 239, 0.14) 0%, rgba(19, 21, 26, 0.96) 62%, #0D0E11 100%);
+      padding: clamp(24px, 5vw, 56px);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      overflow: hidden;
+    }
+    .spatial-grid {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+      background-image:
+        linear-gradient(to right, rgba(234, 236, 239, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(234, 236, 239, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      transform: translateZ(-20px);
+    }
+    .spatial-layer { position: relative; z-index: 2; transform: translateZ(26px); max-width: 680px; }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--text); border-left: 2px solid var(--text);
+      padding-left: 10px; display: inline-block; margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 16px; font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: clamp(1.9rem, 5vw, 3.6rem); line-height: 1.06; letter-spacing: -0.02em;
+    }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .floating-tags {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 6px 10px; background: rgba(13, 14, 17, 0.85);
+      border: 1px solid var(--border); color: var(--text);
+    }
+
+    /* Sticky Spatial Stack */
+    .stack-wrap {
+      max-width: 1120px; margin: 0 auto; padding: 12px 16px 72px; position: relative; z-index: 5;
+      perspective: 1200px;
+    }
+    .stack-head { margin-bottom: 24px; }
+    .stack-head h2 {
+      margin: 6px 0 0; font-family: 'Montserrat', sans-serif; font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+    }
+    .chapters { display: flex; flex-direction: column; gap: 20px; }
+    .chapter {
+      position: sticky; top: 88px;
+      background: linear-gradient(155deg, #181B22 0%, #0D0E11 100%);
+      border: 1px solid rgba(234, 236, 239, 0.2);
+      padding: clamp(22px, 4vw, 38px);
+      display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center;
+      transform-origin: center top;
+      will-change: transform, opacity;
+      box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.85);
+    }
+    @media (min-width: 820px) {
+      .chapter { grid-template-columns: 1.2fr 0.8fr; gap: 32px; }
+    }
+    .ch-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em;
+      color: var(--muted); text-transform: uppercase;
+    }
+    .chapter h3 {
+      margin: 6px 0 10px; font-family: 'Montserrat', sans-serif; font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+    }
+    .chapter p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .ch-visual {
+      aspect-ratio: 16 / 9; border: 1px solid var(--border); background: var(--bg);
+      display: flex; align-items: center; justify-content: center; padding: 18px; position: relative;
+      overflow: hidden;
+    }
+    .ch-plane {
+      width: 78%; height: 68%; border: 1px solid rgba(234, 236, 239, 0.35);
+      background: linear-gradient(135deg, rgba(234, 236, 239, 0.12), rgba(255, 255, 255, 0.02));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em;
+      transform: rotateX(14deg) rotateY(-16deg);
+      box-shadow: 14px 18px 0 rgba(234, 236, 239, 0.07);
+    }
+    .final-cta {
+      margin-top: 32px; border: 1px solid var(--border); background: var(--surface);
+      padding: 28px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .final-cta h3 { margin: 0; font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
+    .final-cta p { margin: 0; color: var(--muted); font-size: 14px; max-width: 520px; }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html#catalogo" class="btn btn-ghost">← Voltar ao Catálogo</a>
+      <span class="badge"><span class="dot-live" aria-hidden="true"></span>DEMO 02 // SPATIAL 3D</span>
+      <a href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Vi%20a%20Demo%20Spatial%203D%20da%20IKIGAI%20e%20quero%20uma%20Landing%20Page%203D." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Quero um assim</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div id="spatial-hero" class="spatial-card">
+      <div class="spatial-grid" aria-hidden="true"></div>
+      <div class="spatial-layer">
+        <span class="eyebrow">EXPERIÊNCIA SPATIAL // SCROLLYTELLING 3D</span>
+        <h1>Camadas com profundidade que respondem ao movimento.</h1>
+        <p class="lead">
+          Inspirada nos portfólios digitais mais premiados do mundo: o hero reage sutilmente ao toque e ao cursor enquanto a narrativa em 3D conduz o cliente até o WhatsApp.
+        </p>
+        <div class="floating-tags">
+          <span class="tag">PERSPECTIVA 3D NATIVA</span>
+          <span class="tag">ZERO BIBLIOTECA PESADA</span>
+          <span class="tag">FLUIDO NO CELULAR</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="#capitulos" class="btn btn-primary">Role para ver o efeito 3D ↓</a>
+          <a href="studio-3d.html" class="btn btn-ghost">Ver Demo 01 (Objeto 360°)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capitulos" class="stack-wrap">
+    <div class="stack-head">
+      <span class="badge">CAPÍTULOS EMPILHÁVEIS NO SCROLL</span>
+      <h2>Narrativa visual que prende a atenção até a compra.</h2>
+    </div>
+
+    <div class="chapters">
+      <article class="chapter js-stack-card">
+        <div>
+          <span class="ch-num">01 // IMPACTO NOS PRIMEIROS 3 SEGUNDOS</span>
+          <h3>Posicionamento de marca acima da concorrência</h3>
+          <p>Quando seu cliente abre o link no celular, ele percebe na hora que não está vendo um site comum feito em modelo pronto — isso gera autoridade imediata.</p>
+        </div>
+        <div class="ch-visual">
+          <div class="ch-plane">CAMADA 01 // AUTORIDADE</div>
+        </div>
+      </article>
+
+      <article class="chapter js-stack-card">
+        <div>
+          <span class="ch-num">02 // INTERAÇÃO QUE DÁ VONTADE DE EXPLORAR</span>
+          <h3>Ritmo cinematográfico leve no 4G</h3>
+          <p>Cada bloco se acomoda com profundidade 3D suave usando aceleração de hardware do próprio aparelho, sem pesar na memória nem drenar bateria.</p>
+        </div>
+        <div class="ch-visual">
+          <div class="ch-plane" style="transform: rotateX(-12deg) rotateY(16deg);">CAMADA 02 // PROFUNDIDADE</div>
+        </div>
+      </article>
+
+      <article class="chapter js-stack-card">
+        <div>
+          <span class="ch-num">03 // FOCO TOTAL EM ORÇAMENTO</span>
+          <h3>Do encantamento visual direto para o seu WhatsApp</h3>
+          <p>Estética diferenciada só faz sentido quando vende. Toda a jornada converge para botões claros que abrem a conversa com você já aquecida.</p>
+        </div>
+        <div class="ch-visual">
+          <div class="ch-plane" style="border-color: rgba(16, 185, 129, 0.55);">CAMADA 03 // CONVERSÃO</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="final-cta">
+      <h3>Quer uma Landing Page 3D exclusiva para sua empresa?</h3>
+      <p>Desenvolvemos o conceito visual 3D adaptado ao seu segmento, mantendo carregamento ultrarrápido no celular.</p>
+      <a href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Gostei%20da%20Demo%20Spatial%203D%20e%20quero%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Solicitar Orçamento de Site 3D
+      </a>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) return;
+
+      const hero = document.getElementById('spatial-hero');
+      if (hero) {
+        hero.addEventListener('pointermove', (e) => {
+          const r = hero.getBoundingClientRect();
+          const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          hero.style.transform = `rotateY(${(nx * 4.5).toFixed(2)}deg) rotateX(${(-ny * 3.5).toFixed(2)}deg)`;
+        });
+        hero.addEventListener('pointerleave', () => {
+          hero.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      const cards = Array.from(document.querySelectorAll('.js-stack-card'));
+      let ticking = false;
+      function updateStack() {
+        ticking = false;
+        const vh = window.innerHeight;
+        cards.forEach((card, i) => {
+          const next = cards[i + 1];
+          if (!next) { card.style.transform = 'scale(1) rotateX(0deg)'; card.style.opacity = '1'; return; }
+          const nr = next.getBoundingClientRect();
+          const progress = Math.max(0, Math.min(1, (vh * 0.72 - nr.top) / (vh * 0.52)));
+          const scale = 1 - progress * 0.055;
+          const rx = progress * 4;
+          const op = 1 - progress * 0.35;
+          card.style.transform = `scale(${scale.toFixed(3)}) rotateX(${rx.toFixed(2)}deg)`;
+          card.style.opacity = op.toFixed(2);
+        });
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateStack); }
+      }, { passive: true });
+      updateStack();
+    })();
+  </script>
+</body>
+</html>

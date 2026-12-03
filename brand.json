@@ -3,7 +3,7 @@
     "name": "IKIGAI COMPANY",
     "cnpj": null,
     "tagline": "INTELLIGENCE • PURPOSE • FUTURE",
-    "headlineStatement": "Conexão física e soluções digitais para negócios",
+    "headlineStatement": "Presença física e digital que dá vontade de comprar de você",
     "whatsapp": "5511943758597",
     "whatsappDisplay": "+55 11 94375-8597",
     "whatsappUrl": "https://wa.me/5511943758597",
@@ -21,7 +21,8 @@
       "lightSurface": "#F5F6F8",
       "platinum": "#EAECEF",
       "silver": "#C4C8D0",
-      "steel": "#8C919C"
+      "steel": "#8C919C",
+      "liveEmerald": "#10B981"
     },
     "typography": {
       "display": "Montserrat",
@@ -31,77 +32,58 @@
   },
   "physicalProducts": [
     {
-      "id": "placa-google-acrilico",
-      "name": "Placa de Avaliação do Google em Acrílico",
-      "line": "Produtos Físicos & Conexão Digital",
-      "price": "R$ 80,00",
-      "comboWithMiniSite": "R$ 210,00"
-    },
-    {
-      "id": "ikigai-connect-etiquetas",
-      "name": "Ikigai Connect — Etiquetas Adesivas NFC",
-      "line": "Ikigai Connect",
-      "price16un": "R$ 91,20",
-      "price50un": "R$ 150,00",
-      "dimensions": "7x4 cm",
-      "note": "Projetos com outros tamanhos, formatos ou recortes especiais sob consulta prévia."
-    },
-    {
       "id": "totem-nfc-15x10",
       "name": "Totem Personalizado NFC — Acrílico 15 x 10 cm",
       "dimensions": "15 x 10 cm",
-      "line": "Produtos Físicos & Conexão Digital",
-      "price": "R$ 120,00",
-      "comboWithMiniSite": "R$ 250,00"
+      "line": "Produtos Físicos NFC",
+      "price": "R$ 120,00"
     },
     {
       "id": "connect-card",
       "name": "Connect Card — Cartão Digital NFC (PVC Adesivado)",
-      "line": "Produtos Físicos & Conexão Digital",
+      "line": "Produtos Físicos NFC",
       "material": "PVC Adesivado",
-      "price": "R$ 79,90",
-      "comboWithMiniSite": "R$ 199,90"
+      "price": "R$ 79,90"
     }
   ],
-  "promotionalCombos": [
-    {
-      "id": "combo-connect-card",
-      "name": "Connect Card + Mini Site Profissional",
-      "price": "R$ 199,90"
-    },
-    {
-      "id": "combo-placa-google",
-      "name": "Placa de Avaliação Google + Mini Site Profissional",
-      "price": "R$ 210,00",
-      "badge": "Mais Escolhido"
-    },
-    {
-      "id": "combo-totem-15x10",
-      "name": "Totem Personalizado NFC (15x10) + Mini Site Profissional",
-      "price": "R$ 250,00"
-    }
-  ],
+  "customNfcNote": "Outros projetos NFC (etiquetas adesivas, placas personalizadas, formatos e volumes especiais) desenvolvidos sob consulta.",
   "digitalSolutions": [
     {
       "id": "mini-sites-profissionais",
-      "name": "Mini Sites Profissionais",
-      "price": "R$ 299,00",
-      "note": "Disponível de forma avulsa (R$ 299,00) ou a partir de R$ 199,90 integrado nos Combos com produtos NFC"
+      "name": "Mini Site Profissional",
+      "price": "R$ 69,90/mês",
+      "implementationFee": "R$ 0,00",
+      "note": "Sem taxa de implementação. Inclui hospedagem, atualizações e integração direta com Totem NFC e Connect Card."
     },
     {
-      "id": "landing-pages",
-      "name": "Landing Pages de Alta Conversão",
-      "price": "R$ 599,00"
+      "id": "landing-pages-essencial",
+      "name": "Landing Page Essencial (Alta Conversão)",
+      "price": "A partir de R$ 599,00"
     },
     {
-      "id": "automacoes-de-processos",
-      "name": "Automações de Processos",
-      "price": "Sob Consulta"
+      "id": "landing-pages-3d",
+      "name": "Landing Pages 3D & Experiências Interativas",
+      "price": "Sob Consulta",
+      "demos": [
+        "demos/studio-3d.html",
+        "demos/atelier-spatial.html"
+      ]
     },
     {
-      "id": "motion-design",
-      "name": "Motion Design & Vídeos Animados",
-      "price": "Sob Consulta"
+      "id": "automacao-instagram-processos",
+      "name": "Automação de Instagram & Processos",
+      "price": "Sob Consulta",
+      "highlight": "Fluxo completo de Instagram (criação sob medida, aprovação em 1 clique no celular e publicação automática) + automações de atendimento no WhatsApp."
+    },
+    {
+      "id": "videos-comerciais",
+      "name": "Vídeos Comerciais",
+      "price": "Sob Consulta",
+      "formats": [
+        "Anúncios & Reels (Tráfego Pago)",
+        "Vídeos Cinematográficos de Produto & Espaço",
+        "Institucionais & Identidade Animada"
+      ]
     }
   ],
   "portfolioCases": [
@@ -109,13 +91,13 @@
       "id": "studio-caravella",
       "name": "Studio Caravella",
       "category": "Landing Page · Experiência Visual · Agendamento Direto",
-      "cover": "assets/images/case-caravella-capa.jpg"
+      "cover": "assets/images/case-caravella-capa.webp"
     },
     {
       "id": "murano-vidracaria",
       "name": "Murano Vidraçaria",
       "category": "Landing Page · Totem NFC · Atendimento WhatsApp",
-      "cover": "assets/images/case-murano-capa.png"
+      "cover": "assets/images/case-murano-capa.webp"
     }
   ]
 }
