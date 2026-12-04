@@ -20,7 +20,7 @@
 ### Soluções Digitais & Automação
 - **Mini Site Profissional:** R$ 69,90/mês com implementação gratuita (R$ 0). Inclui hospedagem, atualizações e integração direta com Totem NFC e Connect Card.
 - **Landing Page Essencial (Alta Conversão):** A partir de R$ 599,00
-- **Landing Pages 3D & Interativas:** Sob Consulta (demos ao vivo em `/demos/studio-3d.html` e `/demos/atelier-spatial.html`)
+- **Landing Pages 3D & Interativas:** Sob Consulta (demos ao vivo em `/demos/esfera-3d.html` e `/demos/ink-portfolio.html`)
 - **Automação de Instagram & Processos:** Sob Consulta (exemplo real de fluxo completo para Instagram: conteúdo sob medida, aprovação em 1 clique no celular e publicação automática + fluxos de WhatsApp)
 - **Vídeos Comerciais:** Sob Consulta (anúncios/Reels, produto/espaço cinematográfico e institucionais)
 

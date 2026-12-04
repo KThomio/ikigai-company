@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="IKIGAI COMPANY">
   <meta name="theme-color" content="#0D0E11">
-  <link rel="canonical" href="https://ikigaicompany.vercel.app/">
+  <link rel="canonical" href="https://ikigai-company.vercel.app/">
   <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs Context">
 
   <!-- Favicons Oficiais -->
@@ -17,7 +17,7 @@
 
   <!-- Open Graph & Social -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ikigaicompany.vercel.app/">
+  <meta property="og:url" content="https://ikigai-company.vercel.app/">
   <meta property="og:title" content="IKIGAI COMPANY | Conexão Física NFC &amp; Soluções Digitais">
   <meta property="og:description" content="Totem NFC, Connect Card, Mini Sites (R$ 69,90/mês sem implementação), Sites 3D, Automação de Instagram e Vídeos Comerciais.">
   <meta property="og:image" content="assets/images/ikigai-selo-oficial.png">
@@ -71,11 +71,11 @@
     "@graph": [
       {
         "@type": "ProfessionalService",
-        "@id": "https://ikigaicompany.vercel.app/#organization",
+        "@id": "https://ikigai-company.vercel.app/#organization",
         "name": "IKIGAI COMPANY",
         "slogan": "INTELLIGENCE • PURPOSE • FUTURE",
-        "url": "https://ikigaicompany.vercel.app/",
-        "logo": "https://ikigaicompany.vercel.app/assets/images/ikigai-selo-oficial.png",
+        "url": "https://ikigai-company.vercel.app/",
+        "logo": "https://ikigai-company.vercel.app/assets/images/ikigai-selo-oficial.png",
         "telephone": "+55-11-94375-8597",
         "description": "Soluções físicas e digitais para empresas que querem vender mais: Totem Personalizado NFC 15x10 cm, Connect Card NFC, outros projetos NFC sob consulta, Mini Site Profissional por assinatura mensal sem implementação, Landing Pages Essenciais e 3D Interativas, Automações de Instagram e Processos, e Vídeos Comerciais.",
         "sameAs": [
@@ -98,7 +98,7 @@
       },
       {
         "@type": "FAQPage",
-        "@id": "https://ikigaicompany.vercel.app/#faq",
+        "@id": "https://ikigai-company.vercel.app/#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -509,7 +509,7 @@
               <a href="#catalogo" class="ik-btn-primary">
                 Explorar Catálogo ↓
               </a>
-              <a href="demos/studio-3d.html" class="ik-btn-outline">
+              <a href="demos/esfera-3d.html" class="ik-btn-outline">
                 Testar Demo 3D ao Vivo ↗
               </a>
             </div>
@@ -838,33 +838,39 @@
 
             <!-- 2 Demos 3D Interativas -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 ik-tilt-stage">
-              <!-- Demo 01 -->
+              <!-- Demo 01: Esfera 3D Fibonacci -->
               <article class="ik-tilt-card js-tilt p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
                 <div class="space-y-4">
-                  <div class="aspect-[16/9] border border-white/15 bg-ik-obsidian relative overflow-hidden flex items-center justify-center">
-                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(234,236,239,0.16),transparent_65%)]"></div>
-                    <!-- Cubo CSS 3D leve decorativo -->
-                    <div class="w-24 h-24 border border-ik-platinum/50 bg-gradient-to-br from-white/15 to-white/5 flex items-center justify-center shadow-[12px_14px_0_rgba(234,236,239,0.08)]" style="transform: rotateX(18deg) rotateY(-24deg);">
-                      <span class="font-mono text-[10px] tracking-[0.2em] text-ik-platinum">360° 3D</span>
+                  <div class="aspect-[16/9] border border-white/15 bg-black relative overflow-hidden flex items-center justify-center">
+                    <img
+                      src="assets/images/demos/editorial-arquitetura.webp"
+                      alt="Prévia Esfera 3D Fibonacci IKIGAI"
+                      width="960"
+                      height="640"
+                      loading="lazy"
+                      class="w-full h-full object-cover opacity-55 block"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/60 flex items-center justify-center p-4 text-center">
+                      <span class="font-display font-bold text-sm sm:text-base tracking-wide text-white drop-shadow">Visão 3D Para Marcas</span>
                     </div>
                     <span class="absolute bottom-2.5 left-2.5 font-mono text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 bg-ik-obsidian/90 border border-white/15 text-ik-silver">
-                      ARRASTE NO DEDO · 3 NICHOS
+                      ARRASTE 360° · GRID + LIGHTBOX
                     </span>
                   </div>
                   <div class="space-y-1.5">
-                    <span class="font-mono text-[10px] tracking-[0.16em] text-ik-steel uppercase block">DEMO 01 // VITRINE DE PRODUTO</span>
-                    <h4 class="font-display font-bold text-lg sm:text-xl text-ik-platinum m-0">Studio 3D Interativo 360°</h4>
+                    <span class="font-mono text-[10px] tracking-[0.16em] text-ik-steel uppercase block">DEMO 01 // ESFERA FIBONACCI</span>
+                    <h4 class="font-display font-bold text-lg sm:text-xl text-ik-platinum m-0">Esfera 3D Interativa</h4>
                     <p class="text-xs sm:text-sm text-ik-silver leading-relaxed m-0">
-                      Objeto 3D que gira no toque com iluminação em tempo real e alternador ao vivo para Produto, Arquitetura ou Clínica.
+                      Cards orbitando em esfera 3D real ao redor do título central, com arraste no dedo, zoom no scroll, grade plana e lightbox FLIP.
                     </p>
                   </div>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
-                  <a href="demos/studio-3d.html" class="ik-btn-primary !min-h-[44px] !text-xs flex-1 text-center">
-                    Testar Demo 3D ↗
+                  <a href="demos/esfera-3d.html" class="ik-btn-primary !min-h-[44px] !text-xs flex-1 text-center">
+                    Testar Esfera 3D ↗
                   </a>
                   <a
-                    href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Vi%20a%20Demo%20Studio%203D%20no%20cat%C3%A1logo%20da%20IKIGAI%20e%20quero%20um%20site%203D%20assim."
+                    href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Vi%20a%20Demo%20Esfera%203D%20no%20cat%C3%A1logo%20da%20IKIGAI%20e%20quero%20um%20site%203D%20assim."
                     target="_blank"
                     rel="noopener noreferrer"
                     class="ik-btn-outline !min-h-[44px] !text-xs"
@@ -874,35 +880,39 @@
                 </div>
               </article>
 
-              <!-- Demo 02 -->
+              <!-- Demo 02: Ink Portfolio + Órbita 3D -->
               <article class="ik-tilt-card js-tilt p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
                 <div class="space-y-4">
-                  <div class="aspect-[16/9] border border-white/15 bg-ik-obsidian relative overflow-hidden flex items-center justify-center">
-                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(234,236,239,0.14),transparent_65%)]"></div>
-                    <div class="relative w-36 h-20">
-                      <div class="absolute inset-0 border border-white/25 bg-white/5" style="transform: translate(-8px, -6px);"></div>
-                      <div class="absolute inset-0 border border-ik-platinum/55 bg-ik-carbon/90 flex items-center justify-center" style="transform: translate(6px, 6px);">
-                        <span class="font-mono text-[10px] tracking-[0.2em] text-ik-platinum">SPATIAL UI</span>
-                      </div>
+                  <div class="aspect-[16/9] border border-white/15 bg-[#0A0A0B] relative overflow-hidden flex items-center justify-center">
+                    <img
+                      src="assets/images/demos/editorial-ink-hero.webp"
+                      alt="Prévia Ink Portfolio IKIGAI"
+                      width="960"
+                      height="640"
+                      loading="lazy"
+                      class="w-full h-full object-cover opacity-70 block"
+                    >
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_38%_48%,rgba(10,10,11,0.85)_0%,rgba(10,10,11,0.18)_42%,rgba(10,10,11,0.88)_78%)] flex items-center justify-center p-4">
+                      <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white">Sites Feitos em Movimento</span>
                     </div>
                     <span class="absolute bottom-2.5 left-2.5 font-mono text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 bg-ik-obsidian/90 border border-white/15 text-ik-silver">
-                      PROFUNDIDADE NO SCROLL
+                      TINTA LÍQUIDA · GALERIA 3D
                     </span>
                   </div>
                   <div class="space-y-1.5">
-                    <span class="font-mono text-[10px] tracking-[0.16em] text-ik-steel uppercase block">DEMO 02 // SCROLLYTELLING 3D</span>
-                    <h4 class="font-display font-bold text-lg sm:text-xl text-ik-platinum m-0">Atelier Spatial &amp; Camadas</h4>
+                    <span class="font-mono text-[10px] tracking-[0.16em] text-ik-steel uppercase block">DEMO 02 // INK PORTFOLIO</span>
+                    <h4 class="font-display font-bold text-lg sm:text-xl text-ik-platinum m-0">Ink Liquid &amp; Órbita 3D</h4>
                     <p class="text-xs sm:text-sm text-ik-silver leading-relaxed m-0">
-                      Hero magnético e cartões 3D empilháveis que ganham profundidade enquanto o cliente desliza a tela no celular.
+                      Máscara fluida de tinta líquida controlada pelo dedo/cursor revelando a foto editorial + galeria orbital 3D de projetos.
                     </p>
                   </div>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
-                  <a href="demos/atelier-spatial.html" class="ik-btn-primary !min-h-[44px] !text-xs flex-1 text-center">
-                    Testar Demo Spatial ↗
+                  <a href="demos/ink-portfolio.html" class="ik-btn-primary !min-h-[44px] !text-xs flex-1 text-center">
+                    Testar Ink Portfolio ↗
                   </a>
                   <a
-                    href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Vi%20a%20Demo%20Atelier%20Spatial%203D%20da%20IKIGAI%20e%20quero%20um%20or%C3%A7amento."
+                    href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Vi%20a%20Demo%20Ink%20Portfolio%203D%20da%20IKIGAI%20e%20quero%20um%20or%C3%A7amento."
                     target="_blank"
                     rel="noopener noreferrer"
                     class="ik-btn-outline !min-h-[44px] !text-xs"
@@ -1653,7 +1663,7 @@
             'Arquitetos, estúdios, clínicas e marcas de alto padrão',
             'Negócios que querem impacto visual imediato'
           ],
-          extra: { label: 'Abrir Demo Studio 3D ↗', href: 'demos/studio-3d.html' },
+          extra: { label: 'Abrir Esfera 3D ↗', href: 'demos/esfera-3d.html' },
           wa: 'Olá! Quero um orçamento para desenvolver uma Landing Page 3D interativa para minha empresa.'
         },
         'automacao-instagram': {
