@@ -7,7 +7,7 @@
   <meta name="description" content="Catálogo oficial IKIGAI COMPANY: Totem NFC (R$ 120), Connect Card (R$ 79,90), Mini Site Profissional por R$ 69,90/mês sem implementação, Landing Pages e Sites 3D, Automação de Instagram e Vídeos Comerciais.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="author" content="IKIGAI COMPANY">
-  <meta name="theme-color" content="#0D0E11">
+  <meta name="theme-color" content="#0A0B0E">
   <link rel="canonical" href="https://ikigai-company.vercel.app/">
   <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs Context">
 
@@ -18,7 +18,7 @@
   <!-- Open Graph & Social -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ikigai-company.vercel.app/">
-  <meta property="og:title" content="IKIGAI COMPANY | Conexão Física NFC &amp; Soluções Digitais">
+  <meta property="og:title" content="IKIGAI COMPANY | Tecnologia Física NFC &amp; Soluções Digitais">
   <meta property="og:description" content="Totem NFC, Connect Card, Mini Sites (R$ 69,90/mês sem implementação), Sites 3D, Automação de Instagram e Vídeos Comerciais.">
   <meta property="og:image" content="assets/images/ikigai-selo-oficial.png">
   <meta property="og:locale" content="pt_BR">
@@ -35,14 +35,14 @@
       theme: {
         extend: {
           colors: {
-            'ik-obsidian': '#0D0E11',
-            'ik-carbon': '#13151A',
-            'ik-graphite': '#1C1F26',
-            'ik-slate': '#353840',
-            'ik-light': '#F5F6F8',
-            'ik-platinum': '#EAECEF',
-            'ik-silver': '#C4C8D0',
-            'ik-steel': '#8C919C'
+            'ik-obsidian': '#0A0B0E',
+            'ik-carbon': '#111318',
+            'ik-graphite': '#191C24',
+            'ik-platinum': '#F2F4F8',
+            'ik-silver': '#B8C0CC',
+            'ik-steel': '#7E8796',
+            'ik-cobalt': '#2563EB',
+            'ik-cobalt-bright': '#3B82F6'
           },
           fontFamily: {
             'display': ['"Montserrat"', 'system-ui', 'sans-serif'],
@@ -77,7 +77,7 @@
         "url": "https://ikigai-company.vercel.app/",
         "logo": "https://ikigai-company.vercel.app/assets/images/ikigai-selo-oficial.png",
         "telephone": "+55-11-94375-8597",
-        "description": "Soluções físicas e digitais para empresas que querem vender mais: Totem Personalizado NFC 15x10 cm, Connect Card NFC, outros projetos NFC sob consulta, Mini Site Profissional por assinatura mensal sem implementação, Landing Pages Essenciais e 3D Interativas, Automações de Instagram e Processos, e Vídeos Comerciais.",
+        "description": "Totem Personalizado NFC 15x10 cm, Connect Card NFC, outros projetos NFC sob consulta, Mini Site Profissional por assinatura mensal sem implementação, Landing Pages Essenciais e 3D Interativas, Automações de Instagram e Processos, e Vídeos Comerciais.",
         "sameAs": [
           "https://wa.me/5511943758597"
         ],
@@ -124,14 +124,16 @@
 
   <style>
     :root {
-      --ik-obsidian: #0D0E11;
-      --ik-carbon: #13151A;
-      --ik-graphite: #1C1F26;
-      --ik-slate: #353840;
-      --ik-light: #F5F6F8;
-      --ik-platinum: #EAECEF;
-      --ik-silver: #C4C8D0;
-      --ik-steel: #8C919C;
+      --ik-obsidian: #0A0B0E;
+      --ik-carbon: #111318;
+      --ik-graphite: #191C24;
+      --ik-platinum: #F2F4F8;
+      --ik-silver: #B8C0CC;
+      --ik-steel: #7E8796;
+      --ik-cobalt: #2563EB;
+      --ik-cobalt-bright: #3B82F6;
+      --ik-cobalt-soft: rgba(37, 99, 235, 0.16);
+      --ik-cobalt-border: rgba(59, 130, 246, 0.42);
       --ik-live: #10B981;
     }
 
@@ -167,45 +169,41 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Grade Arquitetônica Off-White */
-    .ik-arch-grid {
-      background-color: var(--ik-light);
-      color: var(--ik-obsidian);
-      background-image:
-        linear-gradient(to right, rgba(13, 14, 17, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(13, 14, 17, 0.045) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    /* Cards Especulares 0px */
+    /* Cards Especulares 0px com acento cobalto no hover */
     .ik-card {
       position: relative;
-      background: linear-gradient(160deg, rgba(28, 31, 38, 0.86) 0%, rgba(13, 14, 17, 0.98) 100%);
-      border: 1px solid rgba(234, 236, 239, 0.14);
+      background: linear-gradient(160deg, rgba(25, 28, 36, 0.88) 0%, rgba(10, 11, 14, 0.98) 100%);
+      border: 1px solid rgba(242, 244, 248, 0.13);
       overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .ik-card:hover { border-color: rgba(234, 236, 239, 0.34); }
+    .ik-card:hover {
+      border-color: var(--ik-cobalt-border);
+      box-shadow: 0 18px 42px -24px var(--ik-cobalt-soft);
+    }
 
-    /* Cards 3D Tilt Leves (Vitrine MotionSites) */
+    /* Cards 3D Tilt Leves */
     .ik-tilt-stage { perspective: 900px; }
     .ik-tilt-card {
       position: relative;
-      background: radial-gradient(85% 85% at 80% 15%, rgba(234, 236, 239, 0.11) 0%, rgba(19, 21, 26, 0.96) 65%, #0D0E11 100%);
-      border: 1px solid rgba(234, 236, 239, 0.2);
+      background: radial-gradient(85% 85% at 80% 15%, rgba(37, 99, 235, 0.14) 0%, rgba(17, 19, 24, 0.96) 65%, #0A0B0E 100%);
+      border: 1px solid rgba(242, 244, 248, 0.16);
       transform-style: preserve-3d;
-      transition: transform 0.22s ease-out, border-color 0.22s ease;
+      transition: transform 0.22s ease-out, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .ik-tilt-card:hover { border-color: rgba(234, 236, 239, 0.45); }
+    .ik-tilt-card:hover {
+      border-color: var(--ik-cobalt-bright);
+      box-shadow: 0 18px 40px -22px var(--ik-cobalt-soft);
+    }
 
-    /* Cantoneiras da Marca IKIGAI */
+    /* Cantoneiras */
     .ik-corner-tl, .ik-corner-tr, .ik-corner-bl, .ik-corner-br {
       position: absolute;
       width: 12px;
       height: 12px;
       pointer-events: none;
       opacity: 0.45;
-      border-color: #C4C8D0;
+      border-color: var(--ik-cobalt-bright);
       z-index: 2;
     }
     .ik-corner-tl { top: 10px; left: 10px; border-top: 1.5px solid; border-left: 1.5px solid; }
@@ -222,17 +220,22 @@
       min-height: 48px;
       padding: 12px 22px;
       border-radius: 0px;
-      background: linear-gradient(135deg, #F2F4F8 0%, #D2D6DE 55%, #BCC2CC 100%);
-      color: #0D0E11;
+      background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+      color: #0A0B0E;
       font-weight: 700;
       font-size: 13px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      transition: transform 0.2s ease, filter 0.2s ease;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .ik-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .ik-btn-primary:hover {
+      transform: translateY(-1px);
+      border-color: var(--ik-cobalt-bright);
+      box-shadow: 0 8px 24px -10px var(--ik-cobalt-soft);
+    }
 
-    .ik-btn-dark {
+    .ik-btn-cobalt {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -240,16 +243,20 @@
       min-height: 48px;
       padding: 12px 22px;
       border-radius: 0px;
-      background-color: #0D0E11;
-      color: #EAECEF;
+      background: var(--ik-cobalt);
+      color: #FFFFFF;
       font-weight: 700;
       font-size: 13px;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      border: 1px solid rgba(13, 14, 17, 0.25);
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      border: 1px solid var(--ik-cobalt-bright);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .ik-btn-dark:hover { background-color: #1C1F26; transform: translateY(-1px); }
+    .ik-btn-cobalt:hover {
+      background: var(--ik-cobalt-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px -10px rgba(37, 99, 235, 0.6);
+    }
 
     .ik-btn-outline {
       display: inline-flex;
@@ -259,8 +266,8 @@
       min-height: 48px;
       padding: 12px 20px;
       border-radius: 0px;
-      background: rgba(28, 31, 38, 0.45);
-      border: 1px solid rgba(234, 236, 239, 0.24);
+      background: rgba(25, 28, 36, 0.5);
+      border: 1px solid rgba(242, 244, 248, 0.22);
       color: var(--ik-platinum);
       font-weight: 600;
       font-size: 13px;
@@ -268,7 +275,10 @@
       text-transform: uppercase;
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
-    .ik-btn-outline:hover { background: rgba(234, 236, 239, 0.09); border-color: rgba(234, 236, 239, 0.5); }
+    .ik-btn-outline:hover {
+      background: rgba(37, 99, 235, 0.12);
+      border-color: var(--ik-cobalt-bright);
+    }
 
     /* Sinal discreto Online (WhatsApp) */
     .ik-live-dot {
@@ -293,27 +303,27 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 50;
-      background: rgba(13, 14, 17, 0.88);
+      background: rgba(10, 11, 14, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(234, 236, 239, 0.1);
+      border-bottom: 1px solid rgba(242, 244, 248, 0.08);
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
     .ik-header.is-scrolled {
-      background: rgba(13, 14, 17, 0.96);
-      border-bottom-color: rgba(234, 236, 239, 0.18);
+      background: rgba(10, 11, 14, 0.96);
+      border-bottom-color: rgba(59, 130, 246, 0.25);
     }
 
-    /* Barra Sticky de Categorias do Catálogo */
+    /* Barra Sticky de Categorias */
     .ik-tabs-bar {
       position: sticky;
       top: 80px;
       z-index: 35;
-      background: rgba(13, 14, 17, 0.94);
+      background: rgba(10, 11, 14, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(234, 236, 239, 0.14);
-      border-bottom: 1px solid rgba(234, 236, 239, 0.14);
+      border-top: 1px solid rgba(242, 244, 248, 0.12);
+      border-bottom: 1px solid rgba(242, 244, 248, 0.12);
     }
     .ik-tabs-scroll {
       display: flex;
@@ -328,8 +338,8 @@
       min-height: 44px;
       padding: 0 16px;
       border-radius: 0px;
-      border: 1px solid rgba(234, 236, 239, 0.16);
-      background: rgba(19, 21, 26, 0.85);
+      border: 1px solid rgba(242, 244, 248, 0.16);
+      background: rgba(17, 19, 24, 0.88);
       color: var(--ik-silver);
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
@@ -338,29 +348,30 @@
       text-transform: uppercase;
       white-space: nowrap;
       cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .ik-tab-btn:hover {
-      border-color: rgba(234, 236, 239, 0.42);
+      border-color: var(--ik-cobalt-border);
       color: var(--ik-platinum);
     }
     .ik-tab-btn[aria-selected="true"] {
-      background: var(--ik-platinum);
-      color: var(--ik-obsidian);
-      border-color: var(--ik-platinum);
+      background: var(--ik-cobalt);
+      color: #FFFFFF;
+      border-color: var(--ik-cobalt-bright);
       font-weight: 700;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
     }
 
-    /* Motion Hero Compacto e Leve */
+    /* Motion Hero Desktop / Oculto no Mobile */
     .ik-hero-bg-motion {
       position: absolute;
       top: 50%;
       right: -10px;
       transform: translateY(-50%);
-      width: 480px;
-      height: 480px;
-      max-width: 85vw;
-      max-height: 85vw;
+      width: 440px;
+      height: 440px;
+      max-width: 82vw;
+      max-height: 82vw;
       z-index: 0;
       opacity: 0.78;
       overflow: hidden;
@@ -369,18 +380,11 @@
       mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 72%);
     }
     @media (max-width: 1023px) {
-      .ik-hero-bg-motion {
-        display: none;
-      }
-    }
-
-    .ik-hairline-divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(234, 236, 239, 0.2) 50%, transparent 100%);
+      .ik-hero-bg-motion { display: none; }
     }
   </style>
 </head>
-<body class="selection:bg-ik-platinum selection:text-ik-obsidian relative">
+<body class="selection:bg-ik-cobalt selection:text-white relative">
 
   <div class="ik-grain" aria-hidden="true"></div>
 
@@ -402,11 +406,10 @@
       </a>
 
       <!-- Menu Desktop -->
-      <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.15em] text-ik-steel font-medium" aria-label="Navegação principal">
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.15em] text-ik-steel font-medium" aria-label="Navegação principal">
         <a href="#catalogo" class="hover:text-ik-platinum transition-colors py-2 text-ik-platinum font-semibold">Catálogo</a>
         <a href="#vitrine-3d" class="hover:text-ik-platinum transition-colors py-2">Demos 3D</a>
         <a href="#portfolio" class="hover:text-ik-platinum transition-colors py-2">Projetos</a>
-        <a href="#como-funciona" class="hover:text-ik-platinum transition-colors py-2">Como Funciona</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -450,17 +453,17 @@
     </div>
 
     <nav class="my-auto py-5 space-y-1" aria-label="Menu mobile">
-      <a href="#catalogo" data-jump-cat="all" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span class="font-semibold text-white">Catálogo Completo</span><span class="font-mono text-xs text-ik-platinum">01</span></a>
-      <a href="#catalogo" data-jump-cat="nfc" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Produtos NFC (Totem &amp; Card)</span><span class="font-mono text-xs text-ik-steel">02</span></a>
-      <a href="#catalogo" data-jump-cat="mini-site" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Mini Site (R$ 69,90/mês)</span><span class="font-mono text-xs text-ik-steel">03</span></a>
-      <a href="#catalogo" data-jump-cat="sites-3d" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Landing Pages &amp; Sites 3D</span><span class="font-mono text-xs text-ik-steel">04</span></a>
-      <a href="#catalogo" data-jump-cat="automacao" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Automação Instagram &amp; Processos</span><span class="font-mono text-xs text-ik-steel">05</span></a>
-      <a href="#catalogo" data-jump-cat="videos" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Vídeos Comerciais</span><span class="font-mono text-xs text-ik-steel">06</span></a>
-      <a href="#portfolio" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Projetos Entregues</span><span class="font-mono text-xs text-ik-steel">07</span></a>
+      <a href="#catalogo" data-jump-cat="all" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span class="font-semibold text-white">Catálogo Completo</span><span class="font-mono text-xs text-ik-cobalt-bright">01</span></a>
+      <a href="#catalogo" data-jump-cat="nfc" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>NFC</span><span class="font-mono text-xs text-ik-steel">02</span></a>
+      <a href="#catalogo" data-jump-cat="mini-site" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Mini Site</span><span class="font-mono text-xs text-ik-steel">03</span></a>
+      <a href="#catalogo" data-jump-cat="sites-3d" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Sites &amp; 3D</span><span class="font-mono text-xs text-ik-steel">04</span></a>
+      <a href="#catalogo" data-jump-cat="automacao" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Automação</span><span class="font-mono text-xs text-ik-steel">05</span></a>
+      <a href="#catalogo" data-jump-cat="videos" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Vídeos</span><span class="font-mono text-xs text-ik-steel">06</span></a>
+      <a href="#portfolio" class="js-nav-item flex items-center justify-between py-3.5 border-b border-white/10 font-display text-base text-ik-platinum"><span>Projetos</span><span class="font-mono text-xs text-ik-steel">07</span></a>
     </nav>
 
     <div>
-      <a href="https://wa.me/5511943758597" target="_blank" rel="noopener noreferrer" class="ik-btn-primary w-full">
+      <a href="https://wa.me/5511943758597" target="_blank" rel="noopener noreferrer" class="ik-btn-cobalt w-full">
         <span class="ik-live-dot" aria-hidden="true"></span>
         Falar no WhatsApp (+55 11 94375-8597)
       </a>
@@ -469,9 +472,9 @@
 
   <main id="hero" class="relative z-10">
 
-    <!-- SEÇÃO 01 — HERO COMPACTO MOBILE-FIRST -->
-    <section class="relative lg:min-h-[78vh] pt-24 sm:pt-32 pb-10 sm:pb-14 px-5 sm:px-8 flex flex-col justify-center overflow-hidden">
-      <div class="absolute inset-0 -z-10 pointer-events-none bg-[radial-gradient(55%_48%_at_72%_44%,rgba(234,236,239,0.08)_0%,transparent_72%)]"></div>
+    <!-- SEÇÃO 01 — HERO ENXUTO COM AURA AZUL COBALTO -->
+    <section class="relative lg:min-h-[68vh] pt-24 sm:pt-32 pb-8 sm:pb-14 px-5 sm:px-8 flex flex-col justify-center overflow-hidden">
+      <div class="absolute inset-0 -z-10 pointer-events-none bg-[radial-gradient(52%_48%_at_72%_42%,rgba(37,99,235,0.18)_0%,rgba(10,11,14,0)_70%)]"></div>
 
       <div class="max-w-6xl mx-auto w-full relative z-10">
         <div class="ik-hero-bg-motion" aria-hidden="true">
@@ -490,27 +493,27 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-8 min-w-0 w-full space-y-4 sm:space-y-5">
-            <div class="gsap-hero inline-flex items-center gap-2.5 px-3 py-1.5 border border-white/15 bg-ik-carbon/90">
+            <div class="gsap-hero inline-flex items-center gap-2.5 px-3 py-1.5 border border-ik-cobalt/40 bg-ik-carbon/90">
               <span class="ik-live-dot" aria-hidden="true"></span>
-              <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-ik-silver">
-                CATÁLOGO OFICIAL · PRONTO PARA APRESENTAR E CONTRATAR
+              <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-ik-platinum">
+                IKIGAI COMPANY · CATÁLOGO
               </span>
             </div>
 
-            <h1 class="gsap-hero font-display font-extrabold text-[clamp(1.75rem,4.6vw,3.75rem)] leading-[1.08] tracking-[-0.02em] text-ik-platinum break-words m-0">
-              Presença física e digital que dá vontade de comprar de você.
+            <h1 class="gsap-hero font-display font-extrabold text-[clamp(1.85rem,4.2vw,3.45rem)] leading-[1.08] tracking-[-0.025em] text-ik-platinum break-words m-0">
+              Tecnologia física e digital para <span class="text-ik-cobalt-bright">marcas de alto padrão.</span>
             </h1>
 
-            <p class="gsap-hero text-ik-silver text-sm sm:text-lg leading-relaxed max-w-xl m-0">
-              Do toque no balcão com <strong class="text-ik-platinum font-semibold">Totem e Cartão NFC</strong> ao <strong class="text-ik-platinum font-semibold">Mini Site</strong>, <strong class="text-ik-platinum font-semibold">Sites em 3D</strong>, <strong class="text-ik-platinum font-semibold">Automação de Instagram</strong> e <strong class="text-ik-platinum font-semibold">Vídeos Comerciais</strong>.
+            <p class="gsap-hero text-ik-silver text-sm sm:text-base leading-relaxed max-w-xl m-0">
+              NFC personalizado, Mini Sites, Landing Pages 3D, Automação de Instagram e Vídeos Comerciais.
             </p>
 
             <div class="gsap-hero pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-md sm:max-w-none">
-              <a href="#catalogo" class="ik-btn-primary">
-                Explorar Catálogo ↓
+              <a href="#catalogo" class="ik-btn-cobalt">
+                Ver Catálogo ↓
               </a>
               <a href="demos/esfera-3d.html" class="ik-btn-outline">
-                Testar Demo 3D ao Vivo ↗
+                Testar Demos 3D ↗
               </a>
             </div>
           </div>
@@ -518,36 +521,31 @@
       </div>
     </section>
 
-    <!-- BARRA FIXA DE CATEGORIAS DO CATÁLOGO -->
+    <!-- BARRA FIXA DE CATEGORIAS DO CATÁLOGO (SEM PREÇO NA ABA MINI SITE) -->
     <div id="catalogo" class="ik-tabs-bar">
       <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
         <div class="ik-tabs-scroll w-full" role="tablist" aria-label="Filtrar soluções por categoria">
           <button type="button" class="ik-tab-btn" role="tab" aria-selected="true" data-filter="all">Tudo</button>
           <button type="button" class="ik-tab-btn" role="tab" aria-selected="false" data-filter="nfc">NFC</button>
-          <button type="button" class="ik-tab-btn" role="tab" aria-selected="false" data-filter="mini-site">Mini Site · R$ 69,90/mês</button>
+          <button type="button" class="ik-tab-btn" role="tab" aria-selected="false" data-filter="mini-site">Mini Site</button>
           <button type="button" class="ik-tab-btn" role="tab" aria-selected="false" data-filter="sites-3d">Sites &amp; 3D</button>
           <button type="button" class="ik-tab-btn" role="tab" aria-selected="false" data-filter="automacao">Automação</button>
-          <button type="button" class="ik-tab-btn" role="tab" aria-selected="false" data-filter="videos">Vídeos Comerciais</button>
+          <button type="button" class="ik-tab-btn" role="tab" aria-selected="false" data-filter="videos">Vídeos</button>
         </div>
       </div>
     </div>
 
-    <!-- SEÇÃO 02 — CATÁLOGO MODULAR MOBILE-FIRST -->
+    <!-- SEÇÃO 02 — CATÁLOGO MODULAR ENXUTO -->
     <section class="py-12 sm:py-16 px-4 sm:px-8 relative bg-ik-carbon/35">
       <div class="max-w-6xl mx-auto space-y-12 sm:space-y-16">
 
-        <!-- GRUPO 01: PRODUTOS NFC (TOTEM + CONNECT CARD + SOB CONSULTA) -->
+        <!-- GRUPO 01: PRODUTOS NFC -->
         <div class="js-cat-group space-y-6" data-cat="nfc">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
-            <div class="space-y-1.5">
-              <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ik-silver block">01 // CONEXÃO FÍSICA NFC</span>
-              <h2 class="font-display font-bold text-2xl sm:text-4xl text-ik-platinum m-0">
-                Encostou o celular, abriu seu contato.
-              </h2>
-            </div>
-            <p class="text-xs sm:text-sm text-ik-steel m-0 max-w-md">
-              Sem QR Code, sem câmera e sem app. Funciona em iPhone e Android por aproximação.
-            </p>
+          <div class="border-b border-white/10 pb-3 space-y-1">
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ik-cobalt-bright block">01 // NFC</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ik-platinum m-0">
+              Aproxime e abra seu contato
+            </h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
@@ -567,27 +565,22 @@
                     >
                   </picture>
                 </div>
-                <div class="p-5 sm:p-7 space-y-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-steel">BALCÃO &amp; VITRINE · 15 × 10 CM</span>
-                    <span class="font-mono text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 border border-white/20 text-ik-platinum">VÍDEO REAL</span>
-                  </div>
-                  <h3 class="font-display font-bold text-xl sm:text-2xl text-ik-platinum m-0">
-                    Totem Personalizado NFC
-                  </h3>
+                <div class="p-5 sm:p-6 space-y-2">
+                  <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-steel block">ACRÍLICO · 15 × 10 CM</span>
+                  <h3 class="font-display font-bold text-xl text-ik-platinum m-0">Totem Personalizado NFC</h3>
                   <p class="text-sm text-ik-silver leading-relaxed m-0">
-                    Acrílico personalizado com a marca da sua empresa. Ideal para balcão e atendimento: o cliente aproxima o celular e cai direto no seu WhatsApp, catálogo ou Mini Site.
+                    Para balcão e atendimento: o cliente encosta o celular e abre seu WhatsApp ou Mini Site na hora.
                   </p>
                 </div>
               </div>
-              <div class="px-5 sm:px-7 pb-5 sm:pb-7 pt-4 border-t border-white/10 space-y-3">
+              <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-white/10 space-y-3">
                 <div class="flex items-baseline justify-between gap-3">
-                  <span class="font-mono text-xs text-ik-steel uppercase">Investimento único</span>
+                  <span class="font-mono text-xs text-ik-steel uppercase">Investimento</span>
                   <span class="font-mono font-bold text-2xl text-ik-platinum whitespace-nowrap">R$ 120,00</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                   <button type="button" class="js-open-detail ik-btn-outline !px-3 !text-xs w-full" data-item="totem">
-                    Ver detalhes ▶
+                    Detalhes ▶
                   </button>
                   <a
                     href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Quero%20pedir%20o%20Totem%20Personalizado%20NFC%2015x10%20cm%20(R$%20120,00)."
@@ -617,27 +610,22 @@
                     >
                   </picture>
                 </div>
-                <div class="p-5 sm:p-7 space-y-3">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-steel">CARTÃO PESSOAL &amp; COMERCIAL</span>
-                    <span class="font-mono text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 border border-white/20 text-ik-platinum">PVC CR80</span>
-                  </div>
-                  <h3 class="font-display font-bold text-xl sm:text-2xl text-ik-platinum m-0">
-                    Connect Card — Cartão NFC
-                  </h3>
+                <div class="p-5 sm:p-6 space-y-2">
+                  <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-steel block">CARTÃO DIGITAL · PVC CR80</span>
+                  <h3 class="font-display font-bold text-xl text-ik-platinum m-0">Connect Card — Cartão NFC</h3>
                   <p class="text-sm text-ik-silver leading-relaxed m-0">
-                    Cartão físico inteligente que nunca acaba e nunca vai para o lixo. Encostou no celular do cliente, salvou seu contato ou abriu seu WhatsApp e redes na hora.
+                    Cartão inteligente reutilizável para reuniões: compartilhe WhatsApp e links com um toque.
                   </p>
                 </div>
               </div>
-              <div class="px-5 sm:px-7 pb-5 sm:pb-7 pt-4 border-t border-white/10 space-y-3">
+              <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-white/10 space-y-3">
                 <div class="flex items-baseline justify-between gap-3">
-                  <span class="font-mono text-xs text-ik-steel uppercase">Investimento único</span>
+                  <span class="font-mono text-xs text-ik-steel uppercase">Investimento</span>
                   <span class="font-mono font-bold text-2xl text-ik-platinum whitespace-nowrap">R$ 79,90</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                   <button type="button" class="js-open-detail ik-btn-outline !px-3 !text-xs w-full" data-item="connect-card">
-                    Ver detalhes
+                    Detalhes
                   </button>
                   <a
                     href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Quero%20pedir%20o%20Connect%20Card%20%E2%80%94%20Cart%C3%A3o%20Digital%20NFC%20(R$%2079,90)."
@@ -652,40 +640,32 @@
             </article>
           </div>
 
-          <!-- Faixa Sob Consulta para Outros Produtos NFC -->
-          <div class="ik-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-white/20 bg-ik-obsidian/90">
-            <div class="space-y-1 min-w-0">
-              <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-platinum block">PROJETOS NFC SOB MEDIDA</span>
-              <p class="text-sm text-ik-silver m-0">
-                Precisa de <strong class="text-ik-platinum">etiquetas adesivas NFC, placas personalizadas, chaveiros ou pedidos em volume</strong>? Produzimos outros formatos NFC <strong class="text-ik-platinum">sob consulta</strong>.
-              </p>
-            </div>
+          <!-- Faixa Sob Consulta -->
+          <div class="ik-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-white/15 bg-ik-obsidian/90">
+            <p class="text-sm text-ik-silver m-0">
+              <strong class="text-ik-platinum">Outros projetos NFC sob consulta:</strong> etiquetas adesivas, placas personalizadas e volumes especiais.
+            </p>
             <a
               href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20um%20projeto%20NFC%20personalizado%20(etiquetas,%20placas%20ou%20outros%20formatos)."
               target="_blank"
               rel="noopener noreferrer"
               class="ik-btn-outline shrink-0 whitespace-nowrap !text-xs"
             >
-              Consultar Projeto NFC →
+              Consultar NFC →
             </a>
           </div>
         </div>
 
-        <!-- GRUPO 02: MINI SITE PROFISSIONAL (R$ 69,90/MÊS · ZERO IMPLEMENTAÇÃO) -->
+        <!-- GRUPO 02: MINI SITE PROFISSIONAL (PREÇO ALINHADO EM 1 LINHA) -->
         <div class="js-cat-group space-y-6" data-cat="mini-site">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
-            <div class="space-y-1.5">
-              <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ik-silver block">02 // CENTRAL DIGITAL NO CELULAR</span>
-              <h2 class="font-display font-bold text-2xl sm:text-4xl text-ik-platinum m-0">
-                Mini Site Profissional sem taxa de entrada.
-              </h2>
-            </div>
-            <p class="text-xs sm:text-sm text-ik-steel m-0 max-w-md">
-              Sua vitrine rápida com links, catálogo e WhatsApp — pronta para o Totem NFC, Connect Card e bio do Instagram.
-            </p>
+          <div class="border-b border-white/10 pb-3 space-y-1">
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ik-cobalt-bright block">02 // MINI SITE</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ik-platinum m-0">
+              Central digital sem taxa de entrada
+            </h2>
           </div>
 
-          <article class="ik-card ring-1 ring-inset ring-ik-platinum/30 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <article class="ik-card border-t-2 border-t-ik-cobalt grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div class="lg:col-span-5 bg-ik-obsidian border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden aspect-[16/10] lg:aspect-auto">
               <picture>
                 <source srcset="assets/images/produto-mini-site-ikigai.webp" type="image/webp">
@@ -702,43 +682,41 @@
             <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6 min-w-0">
               <div class="space-y-3">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 bg-ik-platinum text-ik-obsidian font-bold">
+                  <span class="font-mono text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 bg-ik-cobalt text-white font-bold">
                     ZERO IMPLEMENTAÇÃO (R$ 0)
                   </span>
                   <span class="font-mono text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 border border-white/20 text-ik-silver">
-                    INTEGRA COM TOTEM &amp; CARD NFC
+                    INTEGRA AO NFC
                   </span>
                 </div>
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ik-platinum m-0">
+                <h3 class="font-display font-bold text-2xl text-ik-platinum m-0">
                   Mini Site Profissional
                 </h3>
-                <p class="text-sm sm:text-base text-ik-silver leading-relaxed m-0">
-                  Uma página leve e elegante com sua identidade visual reunindo WhatsApp, redes sociais, principais serviços e endereço. Sem investimento inicial alto: você entra pagando apenas a mensalidade com hospedagem e ajustes inclusos.
+                <p class="text-sm text-ik-silver leading-relaxed m-0">
+                  Sua vitrine de links, serviços e WhatsApp no celular — pronta para o Totem NFC, Connect Card e bio.
                 </p>
               </div>
 
-              <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <span class="font-mono text-[11px] text-ik-steel uppercase block">ASSINATURA MENSAL</span>
-                  <div class="flex items-baseline gap-1.5 mt-0.5">
-                    <span class="font-mono font-bold text-3xl text-ik-platinum">R$ 69,90</span>
-                    <span class="font-mono text-xs text-ik-silver">/ mês</span>
+              <div class="pt-5 border-t border-white/10 space-y-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <span class="font-mono text-[10px] tracking-[0.16em] text-ik-steel uppercase block">ASSINATURA MENSAL</span>
+                    <div class="flex items-baseline gap-1.5 mt-1 whitespace-nowrap">
+                      <span id="minisite-price" class="font-mono font-bold text-2xl sm:text-3xl text-ik-platinum whitespace-nowrap shrink-0">R$ 69,90</span>
+                      <span class="font-mono text-xs sm:text-sm text-ik-silver whitespace-nowrap shrink-0">/ mês</span>
+                    </div>
                   </div>
-                  <span class="text-xs text-ik-steel block mt-0.5">Implementação gratuita · Hospedagem inclusa</span>
+                  <span class="font-mono text-[11px] text-[#60A5FA] whitespace-nowrap">Implementação R$ 0 · Hospedagem inclusa</span>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
-                  <a href="mini-site.html" target="_blank" class="ik-btn-outline !text-xs">
-                    Ver Exemplo ↗
-                  </a>
-                  <button type="button" class="js-open-detail ik-btn-outline !text-xs" data-item="mini-site">
-                    Detalhes
-                  </button>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <a href="mini-site.html" target="_blank" class="ik-btn-outline !text-xs w-full text-center">Ver Exemplo ↗</a>
+                  <button type="button" class="js-open-detail ik-btn-outline !text-xs w-full" data-item="mini-site">Detalhes</button>
                   <a
-                    href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Quero%20assinar%20o%20Mini%20Site%20Profissional%20por%20R$%2069,90/m%C3%AAs%20(sem%20taxa%20de%20implementa%C3%A7%C3%A3o)."
+                    href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Quero%20assinar%20o%20Mini%20Site%20Profissional%20por%20R$%2069,90/m%C3%AAs%20(zero%20implementa%C3%A7%C3%A3o)."
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="ik-btn-primary !text-xs"
+                    class="ik-btn-primary !text-xs w-full text-center"
                   >
                     Assinar Agora
                   </a>
@@ -748,21 +726,16 @@
           </article>
         </div>
 
-        <!-- GRUPO 03: LANDING PAGES & SITES 3D (ESTILO MOTIONSITES.AI) -->
+        <!-- GRUPO 03: SITES & 3D -->
         <div id="vitrine-3d" class="js-cat-group space-y-6" data-cat="sites-3d">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
-            <div class="space-y-1.5">
-              <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ik-silver block">03 // LANDING PAGES &amp; EXPERIÊNCIAS 3D</span>
-              <h2 class="font-display font-bold text-2xl sm:text-4xl text-ik-platinum m-0">
-                Páginas criadas para destacar sua marca e vender.
-              </h2>
-            </div>
-            <p class="text-xs sm:text-sm text-ik-steel m-0 max-w-md">
-              Da Landing Page direta de alta conversão às experiências interativas em 3D que carregam rápido no celular.
-            </p>
+          <div class="border-b border-white/10 pb-3 space-y-1">
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ik-cobalt-bright block">03 // SITES &amp; 3D</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ik-platinum m-0">
+              Landing Pages &amp; Demos 3D
+            </h2>
           </div>
 
-          <!-- Faixa 1: Landing Page Essencial -->
+          <!-- Landing Page Essencial -->
           <article class="ik-card grid grid-cols-1 lg:grid-cols-12 items-center">
             <div class="lg:col-span-5 aspect-[16/10] bg-ik-obsidian border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
               <picture>
@@ -778,24 +751,22 @@
               </picture>
             </div>
             <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5 min-w-0">
-              <div class="space-y-2.5">
-                <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-steel block">SITE DE CONVERSÃO · CASE REAL</span>
+              <div class="space-y-2">
+                <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-steel block">ALTA CONVERSÃO</span>
                 <h3 class="font-display font-bold text-xl sm:text-2xl text-ik-platinum m-0">
-                  Landing Page Essencial (Alta Conversão)
+                  Landing Page Essencial
                 </h3>
                 <p class="text-sm text-ik-silver leading-relaxed m-0">
-                  Página estruturada para explicar seu serviço com clareza no celular e computador, passar confiança imediata e levar o visitante para o seu WhatsApp.
+                  Página focada em clareza no celular e geração de orçamentos diretos no WhatsApp.
                 </p>
               </div>
               <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span class="font-mono text-[11px] text-ik-steel uppercase block">INVESTIMENTO</span>
-                  <span class="font-mono font-bold text-xl sm:text-2xl text-ik-platinum">A partir de R$ 599,00</span>
+                  <span class="font-mono text-[10px] text-ik-steel uppercase block">INVESTIMENTO</span>
+                  <span class="font-mono font-bold text-xl sm:text-2xl text-ik-platinum whitespace-nowrap">A partir de R$ 599,00</span>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
-                  <button type="button" class="js-open-detail ik-btn-outline !text-xs" data-item="lp-essencial">
-                    Ver detalhes
-                  </button>
+                  <button type="button" class="js-open-detail ik-btn-outline !text-xs" data-item="lp-essencial">Detalhes</button>
                   <a
                     href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Quero%20solicitar%20uma%20Landing%20Page%20Essencial%20(a%20partir%20de%20R$%20599,00)."
                     target="_blank"
@@ -809,64 +780,50 @@
             </div>
           </article>
 
-          <!-- Faixa 2: Vitrine Sites 3D Diferenciados -->
-          <div class="ik-card p-5 sm:p-8 space-y-6 border-white/25">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/10 pb-5">
-              <div class="space-y-2 max-w-2xl">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 bg-ik-platinum text-ik-obsidian font-bold">
-                    DIFERENCIAL // SITES 3D LEVES
-                  </span>
-                  <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-ik-silver">
-                    TOQUE NO CELULAR · SEM TRAVAMENTO
-                  </span>
-                </div>
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ik-platinum m-0">
-                  Landing Pages 3D &amp; Experiências Interativas
+          <!-- Vitrine Sites 3D -->
+          <div class="ik-card border-t-2 border-t-ik-cobalt p-5 sm:p-7 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <div class="space-y-1">
+                <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#60A5FA] block">SITES 3D INTERATIVOS · SOB CONSULTA</span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-ik-platinum m-0">
+                  Experiências 3D para diferenciar sua marca
                 </h3>
-                <p class="text-sm text-ik-silver leading-relaxed m-0">
-                  Sites diferenciados com objetos 3D giráveis no dedo, camadas espaciais e profundidade cinematográfica. Leves para abrir no 4G e inesquecíveis na mão do cliente.
-                </p>
               </div>
-              <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-2">
-                <span class="font-mono text-sm font-bold text-ik-platinum">Investimento: Sob Consulta</span>
-                <button type="button" class="js-open-detail ik-btn-outline !min-h-[44px] !text-xs" data-item="lp-3d">
-                  Ver detalhes da entrega
-                </button>
-              </div>
+              <button type="button" class="js-open-detail ik-btn-outline !min-h-[44px] !text-xs shrink-0" data-item="lp-3d">
+                Detalhes da Entrega
+              </button>
             </div>
 
-            <!-- 2 Demos 3D Interativas -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 ik-tilt-stage">
-              <!-- Demo 01: Esfera 3D Fibonacci -->
-              <article class="ik-tilt-card js-tilt p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
-                <div class="space-y-4">
+              <!-- Demo 01: Esfera 3D -->
+              <article class="ik-tilt-card js-tilt p-5 flex flex-col justify-between gap-4 min-w-0">
+                <div class="space-y-3">
                   <div class="aspect-[16/9] border border-white/15 bg-black relative overflow-hidden flex items-center justify-center">
                     <img
                       src="assets/images/demos/editorial-arquitetura.webp"
-                      alt="Prévia Esfera 3D Fibonacci IKIGAI"
+                      alt="Prévia Esfera 3D IKIGAI"
                       width="960"
                       height="640"
                       loading="lazy"
                       class="w-full h-full object-cover opacity-55 block"
                     >
                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/60 flex items-center justify-center p-4 text-center">
-                      <span class="font-display font-bold text-sm sm:text-base tracking-wide text-white drop-shadow">Visão 3D Para Marcas</span>
+                      <span class="font-display font-bold text-sm sm:text-base tracking-wide text-white">Visão 3D Para Marcas</span>
                     </div>
-                    <span class="absolute bottom-2.5 left-2.5 font-mono text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 bg-ik-obsidian/90 border border-white/15 text-ik-silver">
+                    <span class="absolute bottom-2.5 left-2.5 font-mono text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 bg-ik-obsidian/90 border border-ik-cobalt/50 text-ik-platinum">
                       ARRASTE 360° · GRID + LIGHTBOX
                     </span>
                   </div>
-                  <div class="space-y-1.5">
+                  <div class="space-y-1">
                     <span class="font-mono text-[10px] tracking-[0.16em] text-ik-steel uppercase block">DEMO 01 // ESFERA FIBONACCI</span>
-                    <h4 class="font-display font-bold text-lg sm:text-xl text-ik-platinum m-0">Esfera 3D Interativa</h4>
+                    <h4 class="font-display font-bold text-lg text-ik-platinum m-0">Esfera 3D Interativa</h4>
                     <p class="text-xs sm:text-sm text-ik-silver leading-relaxed m-0">
-                      Cards orbitando em esfera 3D real ao redor do título central, com arraste no dedo, zoom no scroll, grade plana e lightbox FLIP.
+                      Cards em esfera 3D real ao redor do título central com giro fluido no toque.
                     </p>
                   </div>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
-                  <a href="demos/esfera-3d.html" class="ik-btn-primary !min-h-[44px] !text-xs flex-1 text-center">
+                  <a href="demos/esfera-3d.html" class="ik-btn-cobalt !min-h-[44px] !text-xs flex-1 text-center">
                     Testar Esfera 3D ↗
                   </a>
                   <a
@@ -880,39 +837,39 @@
                 </div>
               </article>
 
-              <!-- Demo 02: Ink Portfolio + Órbita 3D -->
-              <article class="ik-tilt-card js-tilt p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
-                <div class="space-y-4">
-                  <div class="aspect-[16/9] border border-white/15 bg-[#0A0A0B] relative overflow-hidden flex items-center justify-center">
+              <!-- Demo 02: Túnel 3D -->
+              <article class="ik-tilt-card js-tilt p-5 flex flex-col justify-between gap-4 min-w-0">
+                <div class="space-y-3">
+                  <div class="aspect-[16/9] border border-white/15 bg-[#05070B] relative overflow-hidden flex items-center justify-center">
                     <img
-                      src="assets/images/demos/editorial-ink-hero.webp"
-                      alt="Prévia Ink Portfolio IKIGAI"
+                      src="assets/images/demos/editorial-produto.webp"
+                      alt="Prévia Túnel 3D IKIGAI"
                       width="960"
                       height="640"
                       loading="lazy"
-                      class="w-full h-full object-cover opacity-70 block"
+                      class="w-full h-full object-cover opacity-65 block"
                     >
-                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_38%_48%,rgba(10,10,11,0.85)_0%,rgba(10,10,11,0.18)_42%,rgba(10,10,11,0.88)_78%)] flex items-center justify-center p-4">
-                      <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white">Sites Feitos em Movimento</span>
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(37,99,235,0.28)_0%,rgba(5,7,11,0.78)_75%)] flex items-center justify-center p-4 text-center">
+                      <span class="font-display font-bold text-sm sm:text-base tracking-wide text-white">Túnel 3D Infinito</span>
                     </div>
-                    <span class="absolute bottom-2.5 left-2.5 font-mono text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 bg-ik-obsidian/90 border border-white/15 text-ik-silver">
-                      TINTA LÍQUIDA · GALERIA 3D
+                    <span class="absolute bottom-2.5 left-2.5 font-mono text-[9px] tracking-[0.14em] uppercase px-2 py-0.5 bg-ik-obsidian/90 border border-ik-cobalt/50 text-ik-platinum">
+                      CORREDOR EIXO Z · AZUL COBALTO
                     </span>
                   </div>
-                  <div class="space-y-1.5">
-                    <span class="font-mono text-[10px] tracking-[0.16em] text-ik-steel uppercase block">DEMO 02 // INK PORTFOLIO</span>
-                    <h4 class="font-display font-bold text-lg sm:text-xl text-ik-platinum m-0">Ink Liquid &amp; Órbita 3D</h4>
+                  <div class="space-y-1">
+                    <span class="font-mono text-[10px] tracking-[0.16em] text-ik-steel uppercase block">DEMO 02 // CORREDOR EIXO Z</span>
+                    <h4 class="font-display font-bold text-lg text-ik-platinum m-0">Túnel Cinematográfico 3D</h4>
                     <p class="text-xs sm:text-sm text-ik-silver leading-relaxed m-0">
-                      Máscara fluida de tinta líquida controlada pelo dedo/cursor revelando a foto editorial + galeria orbital 3D de projetos.
+                      Mergulhe em um túnel 3D infinito de projetos com profundidade real e luz cobalto.
                     </p>
                   </div>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
-                  <a href="demos/ink-portfolio.html" class="ik-btn-primary !min-h-[44px] !text-xs flex-1 text-center">
-                    Testar Ink Portfolio ↗
+                  <a href="demos/tunel-3d.html" class="ik-btn-cobalt !min-h-[44px] !text-xs flex-1 text-center">
+                    Testar Túnel 3D ↗
                   </a>
                   <a
-                    href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Vi%20a%20Demo%20Ink%20Portfolio%203D%20da%20IKIGAI%20e%20quero%20um%20or%C3%A7amento."
+                    href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Vi%20a%20Demo%20T%C3%BAnel%203D%20da%20IKIGAI%20e%20quero%20um%20site%203D%20assim."
                     target="_blank"
                     rel="noopener noreferrer"
                     class="ik-btn-outline !min-h-[44px] !text-xs"
@@ -925,71 +882,51 @@
           </div>
         </div>
 
-        <!-- GRUPO 04: AUTOMAÇÕES (EXEMPLO DE INSTAGRAM + PROCESSOS) -->
+        <!-- GRUPO 04: AUTOMAÇÕES -->
         <div class="js-cat-group space-y-6" data-cat="automacao">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
-            <div class="space-y-1.5">
-              <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ik-silver block">04 // AUTOMAÇÕES DE PROCESSOS</span>
-              <h2 class="font-display font-bold text-2xl sm:text-4xl text-ik-platinum m-0">
-                Seu Instagram e atendimento rodando no automático.
-              </h2>
-            </div>
-            <p class="text-xs sm:text-sm text-ik-steel m-0 max-w-md">
-              Menos trabalho manual para sua equipe e mais consistência comercial todos os dias.
-            </p>
+          <div class="border-b border-white/10 pb-3 space-y-1">
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ik-cobalt-bright block">04 // AUTOMAÇÃO</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ik-platinum m-0">
+              Instagram e WhatsApp no piloto automático
+            </h2>
           </div>
 
-          <!-- Card Destaque: Automação de Instagram (Fluxo Demonstrativo Ikigai) -->
-          <article class="ik-card p-5 sm:p-8 space-y-6 border-white/20">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div class="space-y-2 max-w-2xl">
-                <span class="font-mono text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 bg-white/10 border border-white/20 text-ik-platinum inline-block">
-                  EXEMPLO REAL DE AUTOMAÇÃO // INSTAGRAM
-                </span>
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ik-platinum m-0">
-                  Automação de Instagram (Criação → Aprovação → Postagem)
+          <!-- Automação de Instagram -->
+          <article class="ik-card border-t-2 border-t-ik-cobalt p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-[#60A5FA] block">EXEMPLO REAL // INSTAGRAM</span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-ik-platinum m-0">
+                  Automação de Instagram
                 </h3>
-                <p class="text-sm text-ik-silver leading-relaxed m-0">
-                  Você não precisa mais perder horas criando post, cobrando aprovação no WhatsApp e lembrando de publicar. Montamos seu fluxo completo com portal de aprovação simples no celular e publicação automática no perfil.
+                <p class="text-sm text-ik-silver m-0">
+                  Produção no padrão da marca, aprovação em 1 clique no celular e postagem automática.
                 </p>
               </div>
-              <div class="shrink-0">
-                <span class="font-mono text-xs text-ik-steel uppercase block">INVESTIMENTO</span>
-                <span class="font-mono font-bold text-xl text-ik-platinum">Sob Consulta</span>
-              </div>
+              <span class="font-mono font-bold text-lg text-ik-platinum shrink-0">Sob Consulta</span>
             </div>
 
-            <!-- Fluxo Visual Limpo em 3 Etapas -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/15 border border-white/15">
-              <div class="bg-ik-obsidian p-5 space-y-2 min-w-0">
-                <span class="font-mono text-[10px] tracking-[0.16em] text-ik-steel block">ETAPA 01 // PRODUÇÃO</span>
-                <h4 class="font-display font-bold text-base text-ik-platinum m-0">Conteúdo Sob Medida</h4>
-                <p class="text-xs text-ik-silver leading-relaxed m-0">
-                  Artes, carrosséis, legendas e vídeos curtos gerados já no padrão visual oficial da sua marca.
-                </p>
+              <div class="bg-ik-obsidian p-4 space-y-1 min-w-0">
+                <span class="font-mono text-[10px] text-ik-steel block">01 // PRODUÇÃO</span>
+                <h4 class="font-display font-bold text-sm text-ik-platinum m-0">Conteúdo Sob Medida</h4>
               </div>
-              <div class="bg-ik-obsidian p-5 space-y-2 min-w-0">
-                <span class="font-mono text-[10px] tracking-[0.16em] text-ik-platinum block">ETAPA 02 // PORTAL MOBILE</span>
-                <h4 class="font-display font-bold text-base text-ik-platinum m-0">Aprovação em 1 Clique</h4>
-                <p class="text-xs text-ik-silver leading-relaxed m-0">
-                  Você revisa os posts da semana em uma tela limpa no celular e aprova ou pede ajuste com um toque.
-                </p>
+              <div class="bg-ik-obsidian p-4 space-y-1 min-w-0">
+                <span class="font-mono text-[10px] text-[#60A5FA] block">02 // PORTAL MOBILE</span>
+                <h4 class="font-display font-bold text-sm text-ik-platinum m-0">Aprovação em 1 Clique</h4>
               </div>
-              <div class="bg-ik-obsidian p-5 space-y-2 min-w-0">
+              <div class="bg-ik-obsidian p-4 space-y-1 min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="ik-live-dot" aria-hidden="true"></span>
-                  <span class="font-mono text-[10px] tracking-[0.16em] text-ik-silver">ETAPA 03 // PILOTO AUTOMÁTICO</span>
+                  <span class="font-mono text-[10px] text-ik-silver">03 // AUTOMÁTICO</span>
                 </div>
-                <h4 class="font-display font-bold text-base text-ik-platinum m-0">Publicação Automática</h4>
-                <p class="text-xs text-ik-silver leading-relaxed m-0">
-                  Feed, Carrossel e Reels agendados e publicados automaticamente nos melhores horários do perfil.
-                </p>
+                <h4 class="font-display font-bold text-sm text-ik-platinum m-0">Publicação Agendada</h4>
               </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
               <button type="button" class="js-open-detail ik-btn-outline !text-xs" data-item="automacao-instagram">
-                Ver detalhes do fluxo
+                Detalhes do Fluxo
               </button>
               <a
                 href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Vi%20o%20exemplo%20de%20Automa%C3%A7%C3%A3o%20de%20Instagram%20da%20IKIGAI%20e%20quero%20saber%20como%20aplicar%20na%20minha%20empresa."
@@ -997,12 +934,12 @@
                 rel="noopener noreferrer"
                 class="ik-btn-primary !text-xs"
               >
-                Quero Automação no Meu Instagram
+                Quero no Meu Instagram
               </a>
             </div>
           </article>
 
-          <!-- Card Complementar: Automações de Atendimento & Processos -->
+          <!-- Automações WhatsApp & Processos -->
           <article class="ik-card grid grid-cols-1 lg:grid-cols-12 items-center">
             <div class="lg:col-span-4 aspect-[16/10] bg-ik-obsidian border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden">
               <picture>
@@ -1017,28 +954,24 @@
                 >
               </picture>
             </div>
-            <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 min-w-0">
-              <div class="space-y-2 max-w-xl">
-                <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-steel block">WHATSAPP &amp; ROTINA INTERNA</span>
-                <h3 class="font-display font-bold text-xl sm:text-2xl text-ik-platinum m-0">
-                  Automações de Atendimento &amp; Processos
-                </h3>
-                <p class="text-sm text-ik-silver leading-relaxed m-0">
-                  Fluxos práticos para organizar a entrada de novos leads, agilizar respostas iniciais no WhatsApp e eliminar tarefas manuais repetitivas da sua equipe.
+            <div class="lg:col-span-8 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+              <div class="space-y-1.5 max-w-xl">
+                <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-steel block">WHATSAPP &amp; ROTINA</span>
+                <h3 class="font-display font-bold text-xl text-ik-platinum m-0">Automações de Processos</h3>
+                <p class="text-sm text-ik-silver m-0">
+                  Organize leads, acelere respostas iniciais e elimine tarefas repetitivas da equipe.
                 </p>
                 <span class="font-mono text-xs text-ik-platinum block pt-1">Investimento: Sob Consulta</span>
               </div>
-              <div class="flex flex-col gap-2.5 shrink-0">
-                <button type="button" class="js-open-detail ik-btn-outline !text-xs" data-item="automacao-processos">
-                  Ver detalhes
-                </button>
+              <div class="flex flex-col gap-2 shrink-0">
+                <button type="button" class="js-open-detail ik-btn-outline !text-xs" data-item="automacao-processos">Detalhes</button>
                 <a
                   href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Quero%20solicitar%20um%20diagn%C3%B3stico%20de%20Automa%C3%A7%C3%B5es%20de%20Processos%20para%20meu%20neg%C3%B3cio."
                   target="_blank"
                   rel="noopener noreferrer"
                   class="ik-btn-primary !text-xs text-center"
                 >
-                  Solicitar Diagnóstico
+                  Diagnóstico
                 </a>
               </div>
             </div>
@@ -1047,16 +980,11 @@
 
         <!-- GRUPO 05: VÍDEOS COMERCIAIS -->
         <div class="js-cat-group space-y-6" data-cat="videos">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/10 pb-4">
-            <div class="space-y-1.5">
-              <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ik-silver block">05 // VÍDEOS &amp; PRODUÇÃO</span>
-              <h2 class="font-display font-bold text-2xl sm:text-4xl text-ik-platinum m-0">
-                Vídeos Comerciais feitos para vender.
-              </h2>
-            </div>
-            <p class="text-xs sm:text-sm text-ik-steel m-0 max-w-md">
-              Produções estratégicas para anúncios, redes sociais e apresentações que valorizam sua marca em segundos.
-            </p>
+          <div class="border-b border-white/10 pb-3 space-y-1">
+            <span class="font-mono text-[11px] tracking-[0.18em] uppercase text-ik-cobalt-bright block">05 // VÍDEOS</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ik-platinum m-0">
+              Vídeos Comerciais
+            </h2>
           </div>
 
           <article class="ik-card grid grid-cols-1 lg:grid-cols-12 items-center">
@@ -1074,29 +1002,27 @@
             </div>
             <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5 min-w-0">
               <div class="space-y-3">
-                <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-steel block">PRODUÇÃO AUDIOVISUAL &amp; MOTION</span>
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ik-platinum m-0">
+                <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-steel block">PRODUÇÃO &amp; ANÚNCIOS</span>
+                <h3 class="font-display font-bold text-2xl text-ik-platinum m-0">
                   Vídeos Comerciais
                 </h3>
-                <p class="text-sm sm:text-base text-ik-silver leading-relaxed m-0">
-                  Roteiro direto, edição dinâmica e acabamento cinematográfico para campanhas de tráfego pago, Reels, apresentação de produtos/ambientes e vídeos institucionais da sua empresa.
+                <p class="text-sm text-ik-silver leading-relaxed m-0">
+                  Reels, anúncios de tráfego pago e vídeos de produto/espaço com acabamento cinematográfico.
                 </p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 bg-white/5 border border-white/15 text-ik-platinum">Anúncios &amp; Reels</span>
                   <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 bg-white/5 border border-white/15 text-ik-platinum">Produto &amp; Espaço</span>
-                  <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 bg-white/5 border border-white/15 text-ik-platinum">Institucional &amp; Marca</span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 bg-white/5 border border-white/15 text-ik-platinum">Institucional</span>
                 </div>
               </div>
 
               <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span class="font-mono text-[11px] text-ik-steel uppercase block">INVESTIMENTO</span>
+                  <span class="font-mono text-[10px] text-ik-steel uppercase block">INVESTIMENTO</span>
                   <span class="font-mono font-bold text-xl text-ik-platinum">Sob Consulta</span>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
-                  <button type="button" class="js-open-detail ik-btn-outline !text-xs" data-item="videos-comerciais">
-                    Ver formatos e detalhes
-                  </button>
+                  <button type="button" class="js-open-detail ik-btn-outline !text-xs" data-item="videos-comerciais">Formatos</button>
                   <a
                     href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20V%C3%ADdeos%20Comerciais%20para%20minha%20empresa."
                     target="_blank"
@@ -1114,214 +1040,175 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 04 — PROJETOS ENTREGUES & COMO FUNCIONA (OFF-WHITE #F5F6F8) -->
-    <section id="portfolio" class="ik-arch-grid py-16 sm:py-24 px-5 sm:px-8 border-y border-black/15 relative">
-      <div class="max-w-6xl mx-auto space-y-16 sm:space-y-20">
-        <!-- Cases Reais -->
-        <div class="space-y-8">
-          <div class="max-w-2xl space-y-2 gsap-reveal">
-            <span class="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500 block">
-              [ PROJETOS ENTREGUES ]
-            </span>
-            <h2 class="font-display font-bold text-3xl sm:text-5xl text-ik-obsidian m-0">
-              Soluções aplicadas em negócios reais
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-px bg-black/15 border border-black/15 gsap-reveal">
-            <!-- CASE 01: STUDIO CARAVELLA -->
-            <article class="bg-white flex flex-col justify-between min-w-0">
-              <div>
-                <div class="relative aspect-[16/10] overflow-hidden bg-ik-obsidian border-b border-black/10">
-                  <picture>
-                    <source srcset="assets/images/case-caravella-capa.webp" type="image/webp">
-                    <img
-                      src="assets/images/case-caravella-capa.jpg"
-                      alt="Projeto Studio Caravella"
-                      width="1024"
-                      height="640"
-                      loading="lazy"
-                      class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                    >
-                  </picture>
-                </div>
-                <div class="p-6 sm:p-8 space-y-3">
-                  <span class="font-mono text-xs text-neutral-500 block">LANDING PAGE · AGENDAMENTO DIRETO</span>
-                  <h3 class="font-display font-bold text-2xl text-ik-obsidian m-0">Studio Caravella</h3>
-                  <p class="text-sm text-neutral-600 leading-relaxed m-0">
-                    Página exclusiva para barbearia em Sorocaba/SP, com catálogo de serviços, comparativo visual de resultados e botão direto para agendar horário pelo celular.
-                  </p>
-                </div>
-              </div>
-              <div class="px-6 sm:px-8 pb-6 sm:pb-8">
-                <button type="button" class="js-open-case ik-btn-dark w-full sm:w-auto" data-case="caravella">
-                  Ver Detalhes e Imagens
-                </button>
-              </div>
-            </article>
-
-            <!-- CASE 02: MURANO VIDRAÇARIA -->
-            <article class="bg-white flex flex-col justify-between min-w-0">
-              <div>
-                <div class="relative aspect-[16/10] overflow-hidden bg-ik-obsidian border-b border-black/10">
-                  <picture>
-                    <source srcset="assets/images/case-murano-capa.webp" type="image/webp">
-                    <img
-                      src="assets/images/case-murano-capa.png"
-                      alt="Projeto Murano Vidraçaria"
-                      width="1024"
-                      height="640"
-                      loading="lazy"
-                      class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                    >
-                  </picture>
-                </div>
-                <div class="p-6 sm:p-8 space-y-3">
-                  <span class="font-mono text-xs text-neutral-500 block">LANDING PAGE · TOTEM NFC + WHATSAPP</span>
-                  <h3 class="font-display font-bold text-2xl text-ik-obsidian m-0">Murano Vidraçaria</h3>
-                  <p class="text-sm text-neutral-600 leading-relaxed m-0">
-                    Página comercial para envidraçamento de sacadas em Sorocaba/SP, integrada ao Totem NFC no atendimento presencial para abrir orçamentos direto no WhatsApp.
-                  </p>
-                </div>
-              </div>
-              <div class="px-6 sm:px-8 pb-6 sm:pb-8">
-                <button type="button" class="js-open-case ik-btn-dark w-full sm:w-auto" data-case="murano">
-                  Ver Detalhes e Vídeo
-                </button>
-              </div>
-            </article>
-          </div>
+    <!-- SEÇÃO 03 — PROJETOS ENTREGUES (FUNDO ESCURO COESO) -->
+    <section id="portfolio" class="bg-ik-obsidian py-16 sm:py-20 px-5 sm:px-8 border-y border-white/10 relative">
+      <div class="max-w-6xl mx-auto space-y-8">
+        <div class="space-y-1.5 gsap-reveal">
+          <span class="font-mono text-xs tracking-[0.2em] uppercase text-ik-cobalt-bright block">
+            [ PROJETOS ENTREGUES ]
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-ik-platinum m-0">
+            Aplicados em negócios reais
+          </h2>
         </div>
 
-        <!-- Como Funciona (3 Passos Simples) -->
-        <div id="como-funciona" class="space-y-8 pt-10 border-t border-black/15 gsap-reveal">
-          <div class="max-w-2xl space-y-2">
-            <span class="font-mono text-xs tracking-[0.2em] uppercase text-neutral-500 block">
-              [ COMO FUNCIONA ]
-            </span>
-            <h2 class="font-display font-bold text-2xl sm:text-4xl text-ik-obsidian m-0">
-              Do primeiro contato à entrega sem complicação
-            </h2>
-          </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 gsap-reveal">
+          <!-- CASE 01: STUDIO CARAVELLA -->
+          <article class="ik-card flex flex-col justify-between min-w-0">
+            <div>
+              <div class="relative aspect-[16/10] overflow-hidden bg-ik-carbon border-b border-white/10">
+                <picture>
+                  <source srcset="assets/images/case-caravella-capa.webp" type="image/webp">
+                  <img
+                    src="assets/images/case-caravella-capa.jpg"
+                    alt="Projeto Studio Caravella"
+                    width="1024"
+                    height="640"
+                    loading="lazy"
+                    class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  >
+                </picture>
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="font-mono text-[11px] text-ik-steel block">LANDING PAGE · AGENDAMENTO DIRETO</span>
+                <h3 class="font-display font-bold text-2xl text-ik-platinum m-0">Studio Caravella</h3>
+                <p class="text-sm text-ik-silver leading-relaxed m-0">
+                  Página exclusiva com catálogo visual e agendamento direto no celular em Sorocaba/SP.
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-6">
+              <button type="button" class="js-open-case ik-btn-outline w-full sm:w-auto !text-xs" data-case="caravella">
+                Ver Detalhes e Imagens
+              </button>
+            </div>
+          </article>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-black/15 border border-black/15">
-            <div class="bg-white p-6 sm:p-8 space-y-2.5 min-w-0">
-              <span class="font-mono text-xs text-neutral-400 block">PASSO 01</span>
-              <h3 class="font-display font-bold text-lg text-ik-obsidian m-0">Alinhamento rápido no WhatsApp</h3>
-              <p class="text-sm text-neutral-600 leading-relaxed m-0">
-                Você conta o objetivo do seu negócio e escolhemos juntos o Totem/Card NFC, Mini Site, Site 3D, Automação ou Vídeo ideal.
-              </p>
+          <!-- CASE 02: MURANO VIDRAÇARIA -->
+          <article class="ik-card flex flex-col justify-between min-w-0">
+            <div>
+              <div class="relative aspect-[16/10] overflow-hidden bg-ik-carbon border-b border-white/10">
+                <picture>
+                  <source srcset="assets/images/case-murano-capa.webp" type="image/webp">
+                  <img
+                    src="assets/images/case-murano-capa.png"
+                    alt="Projeto Murano Vidraçaria"
+                    width="1024"
+                    height="640"
+                    loading="lazy"
+                    class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  >
+                </picture>
+              </div>
+              <div class="p-6 space-y-2">
+                <span class="font-mono text-[11px] text-ik-steel block">LANDING PAGE · TOTEM NFC + WHATSAPP</span>
+                <h3 class="font-display font-bold text-2xl text-ik-platinum m-0">Murano Vidraçaria</h3>
+                <p class="text-sm text-ik-silver leading-relaxed m-0">
+                  Página comercial de obras reais combinada com Totem NFC para orçamentos no WhatsApp.
+                </p>
+              </div>
             </div>
-            <div class="bg-white p-6 sm:p-8 space-y-2.5 min-w-0">
-              <span class="font-mono text-xs text-neutral-400 block">PASSO 02</span>
-              <h3 class="font-display font-bold text-lg text-ik-obsidian m-0">Personalização com a sua marca</h3>
-              <p class="text-sm text-neutral-600 leading-relaxed m-0">
-                Preparamos o visual exclusivo, configuramos seus links de destino e validamos cada detalhe com você antes de publicar.
-              </p>
+            <div class="px-6 pb-6">
+              <button type="button" class="js-open-case ik-btn-outline w-full sm:w-auto !text-xs" data-case="murano">
+                Ver Detalhes e Vídeo
+              </button>
             </div>
-            <div class="bg-ik-obsidian text-ik-platinum p-6 sm:p-8 space-y-2.5 min-w-0">
-              <span class="font-mono text-xs text-ik-silver block">PASSO 03</span>
-              <h3 class="font-display font-bold text-lg text-ik-platinum m-0">Pronto para gerar vendas</h3>
-              <p class="text-sm text-ik-silver leading-relaxed m-0">
-                Página no ar, automações rodando ou NFC em mãos para o cliente aproximar o celular e falar com você na hora.
-              </p>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 05 — MONTADOR DE ORÇAMENTO RÁPIDO WHATSAPP -->
-    <section id="contato" class="py-16 sm:py-24 px-5 sm:px-8 relative">
+    <!-- SEÇÃO 04 — CONTATO ENXUTO -->
+    <section id="contato" class="py-16 sm:py-20 px-5 sm:px-8 relative">
       <div class="max-w-5xl mx-auto">
-        <div class="ik-card rounded-none p-6 sm:p-12">
+        <div class="ik-card border-t-2 border-t-ik-cobalt rounded-none p-6 sm:p-10">
           <span class="ik-corner-tl"></span><span class="ik-corner-tr"></span><span class="ik-corner-bl"></span><span class="ik-corner-br"></span>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div class="lg:col-span-5 space-y-5 min-w-0">
-              <span class="font-mono text-xs tracking-[0.2em] uppercase text-ik-steel block">
-                [ CONTATO COMERCIAL ]
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4 min-w-0">
+              <span class="font-mono text-xs tracking-[0.2em] uppercase text-ik-cobalt-bright block">
+                [ CONTATO ]
               </span>
-              <h2 class="font-display font-bold text-3xl sm:text-4xl text-ik-platinum leading-tight m-0">
-                Monte seu pedido em 15 segundos
+              <h2 class="font-display font-bold text-3xl text-ik-platinum leading-tight m-0">
+                Fale com a IKIGAI
               </h2>
-              <p class="text-sm sm:text-base text-ik-silver leading-relaxed m-0">
-                Selecione o que faz sentido para sua empresa ao lado e envie direto para o nosso WhatsApp comercial, ou chame agora para conversar.
+              <p class="text-sm text-ik-silver leading-relaxed m-0">
+                Selecione os itens ao lado ou chame direto no WhatsApp.
               </p>
 
-              <div class="p-4 rounded-none bg-ik-obsidian/80 border border-white/15 space-y-3">
+              <div class="p-4 rounded-none bg-ik-obsidian/85 border border-white/15 space-y-3">
                 <div class="flex items-center gap-2">
                   <span class="ik-live-dot" aria-hidden="true"></span>
                   <span class="font-mono text-[11px] text-ik-silver uppercase">WHATSAPP COMERCIAL ONLINE</span>
                 </div>
-                <p class="font-mono text-lg sm:text-xl font-semibold text-ik-platinum m-0">+55 11 94375-8597</p>
-                <a href="https://wa.me/5511943758597" target="_blank" rel="noopener noreferrer" class="ik-btn-outline w-full">
-                  Chamar Direto no WhatsApp
+                <p class="font-mono text-lg font-semibold text-ik-platinum m-0">+55 11 94375-8597</p>
+                <a href="https://wa.me/5511943758597" target="_blank" rel="noopener noreferrer" class="ik-btn-cobalt w-full !text-xs">
+                  Chamar no WhatsApp
                 </a>
               </div>
             </div>
 
-            <form id="ik-quote-form" class="lg:col-span-7 space-y-5 bg-ik-obsidian/60 border border-white/15 rounded-none p-5 sm:p-7 min-w-0">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form id="ik-quote-form" class="lg:col-span-7 space-y-4 bg-ik-obsidian/65 border border-white/15 rounded-none p-5 sm:p-6 min-w-0">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label for="lead-name" class="font-mono text-xs text-ik-silver block mb-1.5">Seu Nome *</label>
-                  <input id="lead-name" type="text" required placeholder="Ex: João Silva" class="w-full min-h-[48px] px-4 rounded-none bg-ik-carbon border border-white/15 text-sm text-ik-platinum focus:outline-none focus:border-ik-platinum">
+                  <input id="lead-name" type="text" required placeholder="Ex: João Silva" class="w-full min-h-[48px] px-4 rounded-none bg-ik-carbon border border-white/15 text-sm text-ik-platinum focus:outline-none focus:border-ik-cobalt-bright">
                 </div>
                 <div>
-                  <label for="lead-company" class="font-mono text-xs text-ik-silver block mb-1.5">Empresa / Negócio</label>
-                  <input id="lead-company" type="text" placeholder="Ex: Clínica, Barbearia, Loja" class="w-full min-h-[48px] px-4 rounded-none bg-ik-carbon border border-white/15 text-sm text-ik-platinum focus:outline-none focus:border-ik-platinum">
+                  <label for="lead-company" class="font-mono text-xs text-ik-silver block mb-1.5">Empresa</label>
+                  <input id="lead-company" type="text" placeholder="Ex: Clínica, Loja, Estúdio" class="w-full min-h-[48px] px-4 rounded-none bg-ik-carbon border border-white/15 text-sm text-ik-platinum focus:outline-none focus:border-ik-cobalt-bright">
                 </div>
               </div>
 
               <div>
-                <span class="font-mono text-xs text-ik-silver block mb-2">O que você procura?</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <span class="font-mono text-xs text-ik-silver block mb-2">Interesse:</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <label class="flex items-center gap-2.5 p-3 rounded-none bg-ik-carbon border border-white/15 cursor-pointer min-h-[48px]">
-                    <input type="checkbox" name="scope" value="Totem Personalizado NFC 15x10 cm (R$ 120,00)" class="w-4 h-4 accent-neutral-200 shrink-0">
-                    <span>Totem Personalizado NFC (R$ 120,00)</span>
+                    <input type="checkbox" name="scope" value="Totem Personalizado NFC 15x10 cm (R$ 120,00)" class="w-4 h-4 accent-blue-500 shrink-0">
+                    <span>Totem NFC (R$ 120,00)</span>
                   </label>
                   <label class="flex items-center gap-2.5 p-3 rounded-none bg-ik-carbon border border-white/15 cursor-pointer min-h-[48px]">
-                    <input type="checkbox" name="scope" value="Connect Card — Cartão Digital NFC (R$ 79,90)" class="w-4 h-4 accent-neutral-200 shrink-0">
-                    <span>Connect Card NFC (R$ 79,90)</span>
+                    <input type="checkbox" name="scope" value="Connect Card — Cartão Digital NFC (R$ 79,90)" class="w-4 h-4 accent-blue-500 shrink-0">
+                    <span>Connect Card (R$ 79,90)</span>
                   </label>
                   <label class="flex items-center gap-2.5 p-3 rounded-none bg-ik-carbon border border-white/15 cursor-pointer min-h-[48px]">
-                    <input type="checkbox" name="scope" value="Outros Projetos NFC (Sob Consulta)" class="w-4 h-4 accent-neutral-200 shrink-0">
-                    <span>Outros Produtos NFC (Sob Consulta)</span>
+                    <input type="checkbox" name="scope" value="Outros Projetos NFC (Sob Consulta)" class="w-4 h-4 accent-blue-500 shrink-0">
+                    <span>Outros NFC (Sob Consulta)</span>
                   </label>
                   <label class="flex items-center gap-2.5 p-3 rounded-none bg-ik-carbon border border-white/15 cursor-pointer min-h-[48px]">
-                    <input type="checkbox" name="scope" value="Mini Site Profissional (R$ 69,90/mês · Zero Implementação)" class="w-4 h-4 accent-neutral-200 shrink-0">
-                    <span class="font-medium text-ik-platinum">Mini Site (R$ 69,90/mês · Zero Impl.)</span>
+                    <input type="checkbox" name="scope" value="Mini Site Profissional (R$ 69,90/mês · Zero Implementação)" class="w-4 h-4 accent-blue-500 shrink-0">
+                    <span class="font-medium text-ik-platinum">Mini Site (R$ 69,90/mês)</span>
                   </label>
                   <label class="flex items-center gap-2.5 p-3 rounded-none bg-ik-carbon border border-white/15 cursor-pointer min-h-[48px]">
-                    <input type="checkbox" name="scope" value="Landing Page Essencial (a partir de R$ 599,00)" class="w-4 h-4 accent-neutral-200 shrink-0">
-                    <span>Landing Page Essencial (a partir de R$ 599)</span>
+                    <input type="checkbox" name="scope" value="Landing Page Essencial (a partir de R$ 599,00)" class="w-4 h-4 accent-blue-500 shrink-0">
+                    <span>Landing Page (R$ 599+)</span>
                   </label>
                   <label class="flex items-center gap-2.5 p-3 rounded-none bg-ik-carbon border border-white/15 cursor-pointer min-h-[48px]">
-                    <input type="checkbox" name="scope" value="Landing Page 3D &amp; Interativa (Sob Consulta)" class="w-4 h-4 accent-neutral-200 shrink-0">
-                    <span>Landing Page 3D Interativa (Sob Consulta)</span>
+                    <input type="checkbox" name="scope" value="Landing Page 3D &amp; Interativa (Sob Consulta)" class="w-4 h-4 accent-blue-500 shrink-0">
+                    <span>Landing Page 3D</span>
                   </label>
                   <label class="flex items-center gap-2.5 p-3 rounded-none bg-ik-carbon border border-white/15 cursor-pointer min-h-[48px]">
-                    <input type="checkbox" name="scope" value="Automação de Instagram (Sob Consulta)" class="w-4 h-4 accent-neutral-200 shrink-0">
-                    <span>Automação de Instagram (Sob Consulta)</span>
+                    <input type="checkbox" name="scope" value="Automação de Instagram (Sob Consulta)" class="w-4 h-4 accent-blue-500 shrink-0">
+                    <span>Automação Instagram</span>
                   </label>
                   <label class="flex items-center gap-2.5 p-3 rounded-none bg-ik-carbon border border-white/15 cursor-pointer min-h-[48px]">
-                    <input type="checkbox" name="scope" value="Automações de Processos / WhatsApp (Sob Consulta)" class="w-4 h-4 accent-neutral-200 shrink-0">
-                    <span>Automações WhatsApp (Sob Consulta)</span>
+                    <input type="checkbox" name="scope" value="Automações de Processos / WhatsApp (Sob Consulta)" class="w-4 h-4 accent-blue-500 shrink-0">
+                    <span>Automações WhatsApp</span>
                   </label>
                   <label class="flex items-center gap-2.5 p-3 rounded-none bg-ik-carbon border border-white/15 cursor-pointer min-h-[48px] sm:col-span-2">
-                    <input type="checkbox" name="scope" value="Vídeos Comerciais (Sob Consulta)" class="w-4 h-4 accent-neutral-200 shrink-0">
+                    <input type="checkbox" name="scope" value="Vídeos Comerciais (Sob Consulta)" class="w-4 h-4 accent-blue-500 shrink-0">
                     <span>Vídeos Comerciais (Sob Consulta)</span>
                   </label>
                 </div>
               </div>
 
               <div>
-                <label for="lead-notes" class="font-mono text-xs text-ik-silver block mb-1.5">Detalhes adicionais (opcional)</label>
-                <textarea id="lead-notes" rows="2" placeholder="Conte brevemente sua ideia ou quantidade aproximada..." class="w-full p-3.5 rounded-none bg-ik-carbon border border-white/15 text-sm text-ik-platinum focus:outline-none focus:border-ik-platinum"></textarea>
+                <label for="lead-notes" class="font-mono text-xs text-ik-silver block mb-1.5">Detalhes (opcional)</label>
+                <textarea id="lead-notes" rows="2" placeholder="Conte brevemente sua ideia..." class="w-full p-3.5 rounded-none bg-ik-carbon border border-white/15 text-sm text-ik-platinum focus:outline-none focus:border-ik-cobalt-bright"></textarea>
               </div>
 
               <label class="flex items-start gap-2.5 text-xs text-ik-silver cursor-pointer">
-                <input id="lead-lgpd" type="checkbox" required checked class="mt-0.5 w-4 h-4 accent-neutral-200 shrink-0">
+                <input id="lead-lgpd" type="checkbox" required checked class="mt-0.5 w-4 h-4 accent-blue-500 shrink-0">
                 <span>Concordo em iniciar atendimento via WhatsApp conforme a <button type="button" class="js-open-lgpd underline text-ik-platinum">Política de Privacidade &amp; LGPD</button>.</span>
               </label>
 
@@ -1337,14 +1224,14 @@
   </main>
 
   <!-- FOOTER INSTITUCIONAL (SEM LINK VISÍVEL PARA llms.txt) -->
-  <footer class="relative z-10 border-t border-white/10 bg-ik-obsidian pt-12 pb-28 md:pb-12 px-5 sm:px-8 text-center">
-    <div class="max-w-4xl mx-auto space-y-4">
-      <img src="assets/images/ikigai-simbolo-transparente.png" alt="Emblema IKIGAI COMPANY" width="52" height="52" loading="lazy" class="w-12 h-12 mx-auto opacity-90">
+  <footer class="relative z-10 border-t border-white/10 bg-ik-obsidian pt-10 pb-28 md:pb-10 px-5 sm:px-8 text-center">
+    <div class="max-w-4xl mx-auto space-y-3">
+      <img src="assets/images/ikigai-simbolo-transparente.png" alt="Emblema IKIGAI COMPANY" width="48" height="48" loading="lazy" class="w-11 h-11 mx-auto opacity-90">
       <p class="font-mono text-xs tracking-[0.22em] text-ik-silver uppercase m-0">
         INTELLIGENCE • PURPOSE • FUTURE
       </p>
       <p class="text-xs text-ik-steel m-0">
-        IKIGAI COMPANY · Atendimento Comercial via WhatsApp: +55 11 94375-8597
+        IKIGAI COMPANY · WhatsApp: +55 11 94375-8597
       </p>
       <div class="flex justify-center text-xs text-ik-platinum">
         <button type="button" class="js-open-lgpd underline min-h-[48px] px-2">Política de Privacidade &amp; LGPD</button>
@@ -1357,18 +1244,18 @@
     <a href="#catalogo" class="ik-btn-outline !min-h-[48px] !py-2 !px-3 !text-xs w-full">
       Catálogo
     </a>
-    <a href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Estou%20no%20cat%C3%A1logo%20da%20IKIGAI%20COMPANY%20e%20quero%20atendimento." target="_blank" rel="noopener noreferrer" class="ik-btn-primary !min-h-[48px] !py-2 !px-3 !text-xs w-full">
+    <a href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Estou%20no%20cat%C3%A1logo%20da%20IKIGAI%20COMPANY%20e%20quero%20atendimento." target="_blank" rel="noopener noreferrer" class="ik-btn-cobalt !min-h-[48px] !py-2 !px-3 !text-xs w-full">
       <span class="ik-live-dot" aria-hidden="true"></span>
       WhatsApp
     </a>
   </div>
 
-  <!-- FICHA DE DETALHES DO PRODUTO/SERVIÇO (DRAWER MOBILE-FIRST) -->
+  <!-- FICHA DE DETALHES DO PRODUTO/SERVIÇO -->
   <div id="catalog-drawer" class="fixed inset-0 z-[80] bg-ik-obsidian/92 backdrop-blur-md flex items-end sm:items-center justify-center sm:p-4 overflow-x-hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
-    <div class="ik-card w-full h-[94dvh] sm:h-auto sm:max-w-2xl sm:max-h-[90vh] rounded-none flex flex-col justify-between overflow-hidden">
+    <div class="ik-card border-t-2 border-t-ik-cobalt w-full h-[94dvh] sm:h-auto sm:max-w-2xl sm:max-h-[90vh] rounded-none flex flex-col justify-between overflow-hidden">
       <div class="flex items-start justify-between gap-3 p-5 sm:p-6 border-b border-white/10 shrink-0">
         <div class="min-w-0 flex-1">
-          <span id="drawer-cat" class="font-mono text-[10px] tracking-[0.16em] uppercase text-ik-silver block"></span>
+          <span id="drawer-cat" class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#60A5FA] block"></span>
           <h2 id="drawer-title" class="font-display font-bold text-xl sm:text-2xl text-ik-platinum m-0 mt-1"></h2>
         </div>
         <button type="button" id="close-drawer" class="w-12 h-12 rounded-none border border-white/20 text-ik-platinum shrink-0 flex items-center justify-center" aria-label="Fechar ficha">✕</button>
@@ -1379,7 +1266,7 @@
 
         <div class="flex items-center justify-between gap-3 p-3.5 bg-ik-carbon border border-white/15">
           <span class="font-mono text-xs uppercase text-ik-steel">Investimento</span>
-          <span id="drawer-price" class="font-mono font-bold text-lg sm:text-xl text-ik-platinum"></span>
+          <span id="drawer-price" class="font-mono font-bold text-lg sm:text-xl text-ik-platinum whitespace-nowrap"></span>
         </div>
 
         <p id="drawer-pitch" class="text-sm sm:text-base text-ik-silver leading-relaxed m-0"></p>
@@ -1398,7 +1285,7 @@
 
       <div class="p-4 sm:p-6 border-t border-white/10 bg-ik-obsidian shrink-0 flex flex-col sm:flex-row gap-2.5">
         <a id="drawer-extra" href="#" target="_blank" rel="noopener noreferrer" class="ik-btn-outline w-full sm:w-auto !text-xs" hidden></a>
-        <a id="drawer-wa" href="https://wa.me/5511943758597" target="_blank" rel="noopener noreferrer" class="ik-btn-primary w-full flex-1 !text-xs">
+        <a id="drawer-wa" href="https://wa.me/5511943758597" target="_blank" rel="noopener noreferrer" class="ik-btn-cobalt w-full flex-1 !text-xs">
           <span class="ik-live-dot" aria-hidden="true"></span>
           Solicitar no WhatsApp
         </a>
@@ -1408,10 +1295,10 @@
 
   <!-- MODAL DE INSPEÇÃO DE CASE DO PORTFÓLIO -->
   <div id="case-modal" class="fixed inset-0 z-[82] bg-ik-obsidian/92 backdrop-blur-md flex items-center justify-center p-4 overflow-x-hidden" role="dialog" aria-modal="true" aria-labelledby="case-modal-title" hidden>
-    <div class="ik-card w-full max-w-[calc(100vw-2rem)] sm:max-w-3xl rounded-none p-5 sm:p-8 max-h-[88vh] overflow-y-auto overflow-x-hidden space-y-5">
+    <div class="ik-card border-t-2 border-t-ik-cobalt w-full max-w-[calc(100vw-2rem)] sm:max-w-3xl rounded-none p-5 sm:p-8 max-h-[88vh] overflow-y-auto overflow-x-hidden space-y-5">
       <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
         <div class="min-w-0 flex-1">
-          <span id="case-modal-cat" class="font-mono text-xs text-ik-silver block break-words"></span>
+          <span id="case-modal-cat" class="font-mono text-xs text-[#60A5FA] block break-words"></span>
           <h2 id="case-modal-title" class="font-display font-bold text-2xl sm:text-3xl text-ik-platinum m-0 mt-1 break-words"></h2>
         </div>
         <button type="button" id="close-case-modal" class="w-12 h-12 rounded-none border border-white/20 text-ik-platinum shrink-0" aria-label="Fechar janela">✕</button>
@@ -1427,7 +1314,7 @@
       </div>
 
       <div class="pt-2">
-        <a id="case-modal-wa" href="https://wa.me/5511943758597" target="_blank" rel="noopener noreferrer" class="ik-btn-primary w-full sm:w-auto">
+        <a id="case-modal-wa" href="https://wa.me/5511943758597" target="_blank" rel="noopener noreferrer" class="ik-btn-cobalt w-full sm:w-auto">
           Solicitar Projeto Semelhante no WhatsApp
         </a>
       </div>
@@ -1514,7 +1401,7 @@
         });
       });
 
-      // 3. Efeito Tilt CSS 3D leve nos cards de Demo 3D (desktop pointer)
+      // 3. Efeito Tilt CSS 3D leve
       if (!prefersReducedMotion) {
         document.querySelectorAll('.js-tilt').forEach(function (card) {
           card.addEventListener('pointermove', function (e) {
@@ -1530,7 +1417,7 @@
         });
       }
 
-      // 4. Lenis + GSAP ScrollTrigger (leve e sem travamentos)
+      // 4. Lenis + GSAP ScrollTrigger
       if (window.Lenis && !prefersReducedMotion) {
         const lenis = new Lenis({ duration: 0.95, smoothWheel: true });
         if (window.gsap && window.ScrollTrigger) {
@@ -1650,10 +1537,10 @@
           cat: 'EXPERIÊNCIA DIGITAL DIFERENCIADA',
           title: 'Landing Pages 3D & Interativas',
           price: 'Sob Consulta',
-          htmlPreview: '<div class="p-6 text-center space-y-2 bg-ik-carbon"><span class="font-mono text-[10px] tracking-[0.18em] text-ik-platinum uppercase block">EXPERIÊNCIAS 3D LEVES PARA CELULAR</span><p class="text-xs text-ik-silver m-0">Objetos 360° giráveis no dedo e camadas espaciais inspiradas nos melhores portfólios do mundo, sem pesar no 4G.</p></div>',
+          htmlPreview: '<div class="p-6 text-center space-y-2 bg-ik-carbon"><span class="font-mono text-[10px] tracking-[0.18em] text-[#60A5FA] uppercase block">EXPERIÊNCIAS 3D LEVES PARA CELULAR</span><p class="text-xs text-ik-silver m-0">Esfera 3D interativa no toque e Túnel Cinematográfico no eixo Z, sem travar no 4G.</p></div>',
           pitch: 'Sites com visual cinematográfico e interação 3D em tempo real para diferenciar sua marca da concorrência logo nos primeiros 3 segundos.',
           includes: [
-            'Cena ou elemento 3D interativo leve (< 25 KB extra)',
+            'Cena ou elemento 3D interativo leve (< 35 KB extra)',
             'Experiência fluida por toque no celular e mouse no desktop',
             'Arquitetura sob medida inspirada no padrão MotionSites',
             'Foco total em desejo de compra e conversão no WhatsApp'
@@ -1670,7 +1557,7 @@
           cat: 'EXEMPLO REAL // AUTOMAÇÃO DE INSTAGRAM',
           title: 'Automação de Instagram (Fluxo Completo)',
           price: 'Sob Consulta',
-          htmlPreview: '<div class="p-5 grid grid-cols-3 gap-2 bg-ik-carbon text-left"><div class="p-3 border border-white/10 bg-ik-obsidian"><span class="font-mono text-[9px] text-ik-steel block">01</span><strong class="text-xs text-ik-platinum block mt-1">Conteúdo</strong><span class="text-[11px] text-ik-silver">No padrão da marca</span></div><div class="p-3 border border-white/10 bg-ik-obsidian"><span class="font-mono text-[9px] text-ik-platinum block">02</span><strong class="text-xs text-ik-platinum block mt-1">Aprovação</strong><span class="text-[11px] text-ik-silver">1 clique no celular</span></div><div class="p-3 border border-white/10 bg-ik-obsidian"><span class="font-mono text-[9px] text-ik-silver block">03</span><strong class="text-xs text-ik-platinum block mt-1">Postagem</strong><span class="text-[11px] text-ik-silver">100% automática</span></div></div>',
+          htmlPreview: '<div class="p-5 grid grid-cols-3 gap-2 bg-ik-carbon text-left"><div class="p-3 border border-white/10 bg-ik-obsidian"><span class="font-mono text-[9px] text-ik-steel block">01</span><strong class="text-xs text-ik-platinum block mt-1">Conteúdo</strong><span class="text-[11px] text-ik-silver">No padrão da marca</span></div><div class="p-3 border border-white/10 bg-ik-obsidian"><span class="font-mono text-[9px] text-[#60A5FA] block">02</span><strong class="text-xs text-ik-platinum block mt-1">Aprovação</strong><span class="text-[11px] text-ik-silver">1 clique no celular</span></div><div class="p-3 border border-white/10 bg-ik-obsidian"><span class="font-mono text-[9px] text-ik-silver block">03</span><strong class="text-xs text-ik-platinum block mt-1">Postagem</strong><span class="text-[11px] text-ik-silver">100% automática</span></div></div>',
           pitch: 'Exemplo prático de como automatizamos seu Instagram: produzimos os conteúdos no estilo da marca, você aprova em segundos pelo celular e o sistema publica nos dias certos.',
           includes: [
             'Produção recorrente de posts, carrosséis e Reels',

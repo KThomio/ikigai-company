@@ -15,6 +15,8 @@
       --bg:#000;
       --ink:#f4f2ef;
       --dim:#8c8783;
+      --cobalt:#2563EB;
+      --cobalt-bright:#3B82F6;
       --line:rgba(244,242,239,.28);
       --serif:"Playfair Display", "Times New Roman", serif;
       --sans:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -30,25 +32,21 @@
       --tap:44px;
     }
     *, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
-    html{
+    html, body{
       background:#000;
-      scrollbar-gutter:stable;
-    }
-    body{
-      background:var(--bg);
       color:var(--ink);
       font-family:var(--sans);
       font-weight:300;
       -webkit-font-smoothing:antialiased;
-      overflow-x:hidden;
-      min-height:100vh;
-      min-height:100dvh;
-      overscroll-behavior-y:none;
-    }
-    body.locked{
-      overflow:hidden;
-      height:100vh;
+      height:100%;
       height:100dvh;
+      width:100%;
+      overflow:hidden;
+      overscroll-behavior:none;
+      position:fixed;
+      inset:0;
+      user-select:none;
+      -webkit-user-select:none;
     }
     img{ display:block; max-width:100%; }
     button{
@@ -61,23 +59,24 @@
       -webkit-tap-highlight-color:transparent;
     }
 
-    /* 16vh Scroll Dolly Track */
-    #scrolltrack{
-      height:116vh;
-      pointer-events:none;
-    }
-
-    /* 3D Stage */
+    /* 3D Stage (Zero Scroll, Zero Pull-to-Refresh, Zero Text/Image Selection) */
     #stage{
       position:fixed; inset:0; z-index:10;
       perspective:var(--persp);
       perspective-origin:50% 50%;
       overflow:hidden;
-      touch-action:none;
+      touch-action:none !important;
+      user-select:none !important;
+      -webkit-user-select:none !important;
+      -webkit-touch-callout:none !important;
+      background:radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.14) 0%, #000 68%);
       transition:opacity .55s var(--ease), filter .55s var(--ease);
     }
-    @media (pointer:coarse){
-      #stage{ touch-action:pan-y; }
+    #stage, #stage *, .card, .card figure, .card img{
+      user-select:none !important;
+      -webkit-user-select:none !important;
+      -webkit-user-drag:none !important;
+      -webkit-touch-callout:none !important;
     }
     body.gridview #stage{
       opacity:0;
@@ -110,10 +109,8 @@
       line-height:1.06;
       letter-spacing:-.005em;
       color:#fff;
-      text-shadow:0 2px 34px rgba(0,0,0,.55);
+      text-shadow:0 2px 34px rgba(0,0,0,.65);
       pointer-events:none;
-      user-select:none;
-      -webkit-user-select:none;
     }
     #headline .inner{
       position:absolute; top:0; left:0;
@@ -159,23 +156,19 @@
       background:#0a0a0a;
       transition:transform .5s var(--ease);
     }
-    .card:hover figure{
-      transform:scale(1.045);
-    }
+    .card:hover figure{ transform:scale(1.045); }
     .card img{
       width:100%; height:100%;
       object-fit:cover;
       opacity:0;
     }
     .card img.in{ opacity:1; }
-    body.revealed .card img{
-      transition:opacity .7s ease-out;
-    }
+    body.revealed .card img{ transition:opacity .7s ease-out; }
     .card figure::after{
       content:"";
       position:absolute; inset:0;
       background:rgba(0,0,0,var(--d,0));
-      box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
       border-radius:3px;
       pointer-events:none;
     }
@@ -201,33 +194,28 @@
       position:fixed; top:0; left:0; right:0; z-index:60;
       display:flex; justify-content:space-between; align-items:flex-start;
       padding:calc(var(--pad) * .8 + var(--safe-top)) calc(var(--pad) + var(--safe-right)) calc(var(--pad) * .35) calc(var(--pad) + var(--safe-left));
-      mix-blend-mode:difference;
       pointer-events:none;
     }
     header.chrome > *{ pointer-events:auto; }
-    .head-left{
-      display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-    }
+    .head-left{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
     a.wordmark{
       font-family:var(--serif);
       font-size:clamp(19px, 2.1vw, 27px);
-      letter-spacing:.005em;
-      line-height:1;
-      color:#fff;
-      white-space:nowrap;
-      min-height:var(--tap);
+      letter-spacing:.005em; line-height:1; color:#fff;
+      white-space:nowrap; min-height:var(--tap);
       display:inline-flex; align-items:center;
     }
-    a.wordmark em{ font-style:normal; }
+    a.wordmark em{ font-style:normal; color:var(--cobalt-bright); }
     a.back-pill{
       font-size:11px; letter-spacing:.14em; text-transform:uppercase;
-      color:rgba(255,255,255,.78);
+      color:rgba(255,255,255,.85);
       border:1px solid rgba(255,255,255,.28);
+      background:rgba(10,11,14,.7);
       padding:8px 13px; border-radius:999px;
       min-height:36px; display:inline-flex; align-items:center;
       transition:border-color .25s ease, color .25s ease;
     }
-    a.back-pill:hover{ color:#fff; border-color:#fff; }
+    a.back-pill:hover{ color:#fff; border-color:var(--cobalt-bright); }
 
     .menu-btn{
       display:flex; flex-direction:column; align-items:flex-end; gap:5px;
@@ -235,9 +223,7 @@
       padding:8px 0 4px;
     }
     .menu-label{
-      font-size:clamp(12px, 1.25vw, 15px);
-      letter-spacing:.01em;
-      color:#fff;
+      font-size:clamp(12px, 1.25vw, 15px); letter-spacing:.01em; color:#fff;
       transition:opacity .35s var(--ease);
     }
     .menu-btn .bars{
@@ -253,16 +239,10 @@
     }
     .menu-btn .bars i:first-child{ transform:translateY(-5px); }
     .menu-btn .bars i:last-child{
-      width:clamp(34px, 3.6vw, 50px);
-      left:auto; right:0;
-      transform:translateY(5px);
+      width:clamp(34px, 3.6vw, 50px); left:auto; right:0; transform:translateY(5px);
     }
     .menu-btn:hover .bars i:last-child{ transform:translateY(5px) translateX(-8px); }
-    body.menuopen header.chrome{
-      z-index:90;
-      mix-blend-mode:normal;
-    }
-    body.menuopen a.wordmark, body.menuopen .menu-btn .bars i{ color:var(--ink); }
+    body.menuopen header.chrome{ z-index:90; }
     body.menuopen .menu-btn .bars i{ background:var(--ink); width:100%; }
     body.menuopen .menu-label{ opacity:0; }
     body.menuopen .menu-btn .bars i:first-child{ transform:rotate(45deg); }
@@ -274,89 +254,78 @@
       left:calc(var(--pad) + var(--safe-left));
       bottom:calc(var(--pad) + var(--safe-bottom));
       z-index:55;
-      max-width:min(320px, 46vw);
-    }
-    .bio .who{
-      display:flex; align-items:center; gap:14px; margin-bottom:12px;
-    }
-    .bio img#avatar{
-      width:48px; height:48px;
-      border-radius:3px;
-      object-fit:contain;
-      background:#0e0f12;
-      padding:7px;
-      border:1px solid rgba(244,242,239,.18);
-    }
-    .bio b{
-      font-family:var(--serif);
-      font-weight:400;
-      font-size:19px;
-      letter-spacing:.01em;
-      display:block;
-    }
-    .bio p{
-      font-size:12.5px;
-      line-height:1.62;
-      color:rgba(244,242,239,.72);
-    }
-    body.deep .bio, body.gridview .bio, body.lit .bio{
-      opacity:0;
-      transform:translateY(10px);
+      max-width:min(300px, 44vw);
       pointer-events:none;
+    }
+    .bio .who{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+    .bio img#avatar{
+      width:44px; height:44px; border-radius:3px; object-fit:contain;
+      background:#0e0f12; padding:6px; border:1px solid rgba(59,130,246,.38);
+    }
+    .bio b{ font-family:var(--serif); font-weight:400; font-size:18px; letter-spacing:.01em; display:block; }
+    .bio .where{ font-size:12px; color:var(--cobalt-bright); }
+    .bio p{ font-size:12px; line-height:1.58; color:rgba(244,242,239,.72); }
+    body.gridview .bio, body.lit .bio{
+      opacity:0; transform:translateY(10px); pointer-events:none;
     }
 
     /* Colophon */
     .colophon{
       position:fixed;
-      right:calc(var(--pad) + var(--safe-right));
-      bottom:calc(var(--pad) + var(--safe-bottom));
+      right:calc(var(--pad) + var(--safe-right) + 58px);
+      bottom:calc(var(--pad) + var(--safe-bottom) + 12px);
       z-index:55;
-      font-size:12.5px;
-      color:rgba(244,242,239,.72);
+      font-size:12px;
+      color:rgba(244,242,239,.62);
+      pointer-events:none;
     }
     body.gridview .colophon, body.lit .colophon{ opacity:0; pointer-events:none; }
 
-    /* Grid Button */
+    /* Grid Button (Sempre visível após reveal no canto inferior direito) */
     .gridbtn{
       position:fixed;
-      left:calc(var(--pad) + var(--safe-left));
+      right:calc(var(--pad) + var(--safe-right));
       bottom:calc(var(--pad) + var(--safe-bottom));
       z-index:56;
       width:var(--tap); height:var(--tap);
       padding:10px;
       display:grid; grid-template-columns:repeat(2, 1fr); gap:4px;
+      border:1px solid rgba(255,255,255,.22);
+      background:rgba(10,11,14,.78);
+      border-radius:4px;
       opacity:0; transform:translateY(8px); pointer-events:none;
-      transition:opacity .45s var(--ease), transform .45s var(--ease);
+      transition:opacity .45s var(--ease), transform .45s var(--ease), border-color .25s ease;
     }
     .gridbtn b{
-      display:block; background:var(--ink); border-radius:2px;
+      display:block; background:var(--ink); border-radius:1px;
       transition:transform .35s var(--ease), background .35s var(--ease);
     }
-    body.deep .gridbtn, body.gridview .gridbtn{
+    body.revealed .gridbtn, body.gridview .gridbtn{
       opacity:1; transform:none; pointer-events:auto;
     }
-    .gridbtn:hover b{ background:#fff; transform:scale(.86); }
+    .gridbtn:hover{ border-color:var(--cobalt-bright); }
+    .gridbtn:hover b{ background:var(--cobalt-bright); transform:scale(.86); }
     body.gridview .gridbtn b:first-child{ transform:translate(3px, 3px); }
     body.gridview .gridbtn b:last-child{ transform:translate(-3px, -3px); }
 
-    /* Scroll Cue */
+    /* Scroll/Drag Cue */
     .cue{
       position:fixed;
-      left:50%; bottom:calc(var(--pad) + var(--safe-bottom) + 4px);
+      left:50%; bottom:calc(var(--pad) + var(--safe-bottom) + 6px);
       transform:translateX(-50%);
       z-index:54;
       display:flex; align-items:center; gap:10px;
-      font-size:10px; text-transform:uppercase; letter-spacing:.24em;
-      color:rgba(244,242,239,.48);
+      font-size:10px; text-transform:uppercase; letter-spacing:.22em;
+      color:rgba(244,242,239,.52);
       white-space:nowrap;
       pointer-events:none;
     }
     .cue s{
-      position:relative; display:block; width:44px; height:1px;
+      position:relative; display:block; width:40px; height:1px;
       background:rgba(244,242,239,.28); overflow:hidden; text-decoration:none;
     }
     .cue s::after{
-      content:""; position:absolute; inset:0; background:var(--ink);
+      content:""; position:absolute; inset:0; background:var(--cobalt-bright);
       animation:sweep 2.6s ease infinite;
     }
     @keyframes sweep{
@@ -364,14 +333,14 @@
       55%{ transform:translateX(0); }
       100%{ transform:translateX(100%); }
     }
-    body.deep .cue, body.gridview .cue, body.lit .cue{
-      opacity:0; pointer-events:none;
-    }
+    body.gridview .cue, body.lit .cue{ opacity:0; pointer-events:none; }
 
-    /* Flat Grid #grid */
+    /* Flat Grid #grid (Scroll isolado interno) */
     #grid{
       position:fixed; inset:0; z-index:20;
       overflow-y:auto;
+      overscroll-behavior:contain;
+      touch-action:pan-y;
       background:#000;
       padding:calc(var(--pad) * 3.4 + var(--safe-top)) calc(var(--pad) + var(--safe-right)) calc(var(--pad) * 4 + var(--safe-bottom)) calc(var(--pad) + var(--safe-left));
       opacity:0; pointer-events:none;
@@ -386,16 +355,11 @@
       margin:0 auto;
     }
     #grid figure{
-      position:relative;
-      aspect-ratio:3 / 2;
-      border-radius:3px;
-      overflow:hidden;
-      background:#0b0b0b;
-      cursor:pointer;
+      position:relative; aspect-ratio:3 / 2; border-radius:3px;
+      overflow:hidden; background:#0b0b0b; cursor:pointer;
     }
     #grid img{
-      width:100%; height:100%; object-fit:cover;
-      opacity:.82;
+      width:100%; height:100%; object-fit:cover; opacity:.82;
       transition:transform .8s var(--ease), opacity .8s var(--ease);
     }
     #grid figure:hover img{ transform:scale(1.05); opacity:1; }
@@ -453,16 +417,16 @@
       font-size:clamp(22px, 2.15vw, 32px);
       line-height:1.08; letter-spacing:-.01em; margin-bottom:6px;
     }
-    .where{ font-size:13px; color:rgba(244,242,239,.62); }
+    #lit .where{ font-size:13px; color:var(--cobalt-bright); }
     .note{ font-size:13.5px; line-height:1.55; color:rgba(244,242,239,.92); margin-bottom:14px; }
     .lit-wa{
       display:inline-flex; align-items:center; justify-content:center;
       min-height:44px; padding:10px 18px;
-      background:#f4f2ef; color:#000;
+      background:var(--cobalt); color:#fff;
       font-size:12px; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
-      border-radius:3px; transition:opacity .25s ease;
+      border-radius:3px; transition:background .25s ease;
     }
-    .lit-wa:hover{ opacity:.88; }
+    .lit-wa:hover{ background:var(--cobalt-bright); }
 
     /* Fullscreen Menu #menu */
     #menu{
@@ -473,22 +437,18 @@
       pointer-events:none;
       transition:clip-path .85s var(--ease);
     }
-    body.menuopen #menu{
-      clip-path:inset(0);
-      pointer-events:auto;
-    }
+    body.menuopen #menu{ clip-path:inset(0); pointer-events:auto; }
     #menu nav{
       display:flex; flex-direction:column; gap:clamp(6px, 1.2vw, 14px);
       text-align:center; padding:0 20px;
     }
     #menu nav a{
       font-family:var(--serif);
-      font-size:clamp(30px, 6.4vw, 68px);
-      line-height:1.1; color:var(--ink);
-      opacity:.58;
-      transition:opacity .35s var(--ease), letter-spacing .35s var(--ease);
+      font-size:clamp(28px, 6vw, 64px);
+      line-height:1.1; color:var(--ink); opacity:.62;
+      transition:opacity .35s var(--ease), color .25s ease;
     }
-    #menu nav a:hover{ opacity:1; letter-spacing:.012em; }
+    #menu nav a:hover{ opacity:1; color:var(--cobalt-bright); }
     #menu .addr{
       position:absolute;
       left:calc(var(--pad) + var(--safe-left));
@@ -512,35 +472,31 @@
     }
     #dot.wide{
       width:52px; height:52px; margin:-26px 0 0 -26px;
-      background:rgba(244,242,239,.14);
-      border-color:rgba(244,242,239,.75);
+      background:rgba(59,130,246,.2);
+      border-color:rgba(59,130,246,.85);
     }
-    @media (hover:none), (pointer:coarse){
-      #dot{ display:none !important; }
-    }
+    @media (hover:none), (pointer:coarse){ #dot{ display:none !important; } }
 
     /* Responsive Breakpoints */
     @media (max-width:900px){
-      .bio{ max-width:min(420px, calc(100vw - 2 * var(--pad) - var(--safe-left) - var(--safe-right))); }
-      .bio p{ font-size:12px; }
-      .colophon{ font-size:11px; }
+      .bio{ max-width:min(320px, calc(100vw - 90px - var(--pad))); }
+      .bio p{ font-size:11.5px; }
+      .colophon{ display:none; }
       #lit .meta{ grid-template-columns:1fr; gap:10px; padding-top:14px; }
       #lit .plate{ width:min(92vw, (100dvh - 220px) * 1.5); }
       #grid .rows{ grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); }
       #grid{ padding-top:calc(var(--pad) * 2.8 + var(--safe-top)); }
     }
     @media (max-width:768px){
-      .colophon{ display:none; }
-      .bio{ max-width:calc(100vw - 2 * var(--pad) - var(--safe-left) - var(--safe-right)); }
       #headline{ font-size:clamp(22px, 6.4vw, 34px); }
       #menu nav a{ font-size:clamp(26px, 8vw, 48px); }
       #menu .addr{ font-size:11.5px; }
     }
     @media (max-width:640px){
       :root{ --hw:min(84vw, 360px); --pad:clamp(12px, 4vw, 18px); }
-      .bio img#avatar{ width:42px; height:42px; }
-      .bio b{ font-size:17px; }
-      .bio p{ font-size:11.5px; line-height:1.55; }
+      .bio img#avatar{ width:40px; height:40px; }
+      .bio b{ font-size:16px; }
+      .bio p{ display:none; }
       .cue{ display:none; }
       #lit{
         display:block; overflow-y:auto;
@@ -558,11 +514,9 @@
     }
     @media (max-width:380px){
       :root{ --hw:min(88vw, 320px); }
-      .bio .who{ gap:10px; margin-bottom:10px; }
-      .bio p{ display:none; }
       #grid .rows{ grid-template-columns:1fr; }
       #menu nav{ gap:4px; }
-      #menu nav a{ font-size:clamp(24px, 9vw, 38px); }
+      #menu nav a{ font-size:clamp(22px, 8.5vw, 36px); }
     }
     @media (max-height:520px) and (orientation:landscape){
       .bio, .colophon, .cue{ display:none; }
@@ -581,8 +535,6 @@
   </style>
 </head>
 <body>
-  <div id="scrolltrack" aria-hidden="true"></div>
-
   <div id="stage">
     <div id="world">
       <div id="orb"></div>
@@ -609,13 +561,13 @@
 
   <aside class="bio chrome">
     <div class="who">
-      <img id="avatar" src="../assets/images/ikigai-simbolo-transparente.png" alt="IKIGAI COMPANY">
+      <img id="avatar" src="../assets/images/ikigai-simbolo-transparente.png" alt="IKIGAI COMPANY" draggable="false">
       <div>
         <b>IKIGAI Studio</b>
         <span class="where">Esfera 3D Interativa</span>
       </div>
     </div>
-    <p>Demonstração ao vivo de como transformamos o portfólio ou os produtos da sua empresa em uma experiência 3D girável direto no celular — leve no 4G e focada em desejo de compra.</p>
+    <p>Arraste em qualquer direção para girar a esfera em 360° ou toque em um card para abrir os detalhes.</p>
   </aside>
 
   <div class="colophon chrome">Demo 01 · IKIGAI 2026</div>
@@ -630,7 +582,7 @@
     <div class="scrim" data-close></div>
     <div class="plate" id="plate">
       <div class="shot">
-        <img id="litImg" src="" alt="">
+        <img id="litImg" src="" alt="" draggable="false">
         <button type="button" class="close" data-close>Fechar</button>
       </div>
       <div class="meta">
@@ -649,7 +601,7 @@
   <div id="menu" aria-hidden="true">
     <nav>
       <a href="#" data-grid>Explorar em Grade</a>
-      <a href="ink-portfolio.html">Demo 02: Ink Portfolio</a>
+      <a href="tunel-3d.html">Demo 02: Túnel 3D</a>
       <a href="../index.html#catalogo">Voltar ao Catálogo</a>
       <a href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Testei%20a%20Demo%20Esfera%203D%20da%20IKIGAI%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener noreferrer">Pedir Orçamento WhatsApp</a>
       <a href="#" data-close-menu>Continuar na Esfera</a>
@@ -666,21 +618,21 @@
     (function () {
       const WA = '5511943758597';
       const STILLS = [
-        { src: '../assets/images/demos/editorial-arquitetura.webp', title: 'Arquitetura em Profundidade', place: 'Landing Page 3D · Alto Padrão', note: 'Fachadas, projetos e imóveis apresentados com sensação real de estúdio internacional direto no navegador do celular.' },
-        { src: '../assets/images/produto-totem-nfc.webp', title: 'Totem Personalizado NFC', place: 'Balcão 15×10 cm · R$ 120,00', note: 'O cliente encosta o celular no totem em acrílico personalizado e abre na hora seu WhatsApp, cardápio ou Mini Site.' },
-        { src: '../assets/images/demos/editorial-produto.webp', title: 'Vitrine de Produto 3D', place: 'Lançamentos & Marcas · Sob Consulta', note: 'Destaque o acabamento e o valor percebido do seu produto antes mesmo do primeiro contato no WhatsApp.' },
-        { src: '../assets/images/case-caravella-capa.webp', title: 'Studio Caravella', place: 'Case Real · Sorocaba/SP', note: 'Página exclusiva desenhada para apresentar serviços masculinos com sofisticação e agendamento direto no celular.' },
-        { src: '../assets/images/demos/editorial-clinica.webp', title: 'Clínicas & Estética', place: 'Experiência Digital · Agendamento', note: 'Estética limpa e acolhedora que eleva a confiança do paciente desde os primeiros segundos da visita.' },
-        { src: '../assets/images/produto-connect-card.webp', title: 'Connect Card NFC', place: 'Cartão Digital PVC · R$ 79,90', note: 'Cartão inteligente reutilizável para reuniões presenciais: aproximou do smartphone, compartilhou seus canais.' },
-        { src: '../assets/images/case-murano-capa.webp', title: 'Murano Vidraçaria', place: 'Case Real · LP + Totem NFC', note: 'Página comercial de obras reais combinada com Totem NFC no atendimento presencial para gerar orçamentos na hora.' },
-        { src: '../assets/images/demos/editorial-gastronomia.webp', title: 'Gastronomia & Cafés', place: 'Vitrine Editorial · Reservas', note: 'Fotografia e direção visual que despertam desejo imediato e levam direto à reserva ou pedido.' },
-        { src: '../assets/images/produto-lp-caravella.webp', title: 'Landing Page Essencial', place: 'Alta Conversão · A partir de R$ 599', note: 'Estrutura enxuta, rápida no 4G e focada em transformar tráfego de anúncios em conversas no WhatsApp.' },
-        { src: '../assets/images/produto-automacoes.webp', title: 'Automação de Instagram', place: 'Criação → Aprovação → Postagem', note: 'Fluxo completo sob consulta: conteúdo criado no padrão da marca, aprovação em 1 clique no celular e publicação automática.' },
-        { src: '../assets/images/case-caravella-espaco.webp', title: 'Direção de Marca', place: 'Ambientação & Identidade', note: 'Cada projeto nasce adaptado ao posicionamento e público do negócio, nunca como template genérico.' },
-        { src: '../assets/images/case-murano-pergolado.webp', title: 'Engenharia & Obras', place: 'Portfólio Aplicado · Sorocaba/SP', note: 'Mostre entregas reais em detalhes para justificar o preço do seu serviço sem precisar convencer na força.' },
+        { src: '../assets/images/demos/editorial-arquitetura.webp', title: 'Arquitetura em Profundidade', place: 'Landing Page 3D · Alto Padrão', note: 'Fachadas, projetos e imóveis apresentados com sensação real de estúdio internacional direto no celular.' },
+        { src: '../assets/images/produto-totem-nfc.webp', title: 'Totem Personalizado NFC', place: 'Balcão 15×10 cm · R$ 120,00', note: 'O cliente encosta o celular no totem em acrílico e abre na hora seu WhatsApp ou Mini Site.' },
+        { src: '../assets/images/demos/editorial-produto.webp', title: 'Vitrine de Produto 3D', place: 'Lançamentos & Marcas · Sob Consulta', note: 'Destaque o acabamento e o valor percebido do seu produto antes mesmo do primeiro contato.' },
+        { src: '../assets/images/case-caravella-capa.webp', title: 'Studio Caravella', place: 'Case Real · Sorocaba/SP', note: 'Página exclusiva desenhada para apresentar serviços com sofisticação e agendamento direto.' },
+        { src: '../assets/images/demos/editorial-clinica.webp', title: 'Clínicas & Estética', place: 'Experiência Digital · Agendamento', note: 'Estética limpa e acolhedora que eleva a confiança do paciente nos primeiros segundos.' },
+        { src: '../assets/images/produto-connect-card.webp', title: 'Connect Card NFC', place: 'Cartão Digital PVC · R$ 79,90', note: 'Cartão inteligente reutilizável para reuniões: aproximou do smartphone, compartilhou seus canais.' },
+        { src: '../assets/images/case-murano-capa.webp', title: 'Murano Vidraçaria', place: 'Case Real · LP + Totem NFC', note: 'Página comercial de obras reais combinada com Totem NFC para gerar orçamentos na hora.' },
+        { src: '../assets/images/demos/editorial-gastronomia.webp', title: 'Gastronomia & Cafés', place: 'Vitrine Editorial · Reservas', note: 'Fotografia e direção visual que despertam desejo imediato e levam à reserva.' },
+        { src: '../assets/images/produto-lp-caravella.webp', title: 'Landing Page Essencial', place: 'Alta Conversão · A partir de R$ 599', note: 'Estrutura enxuta, rápida no 4G e focada em transformar tráfego em conversas no WhatsApp.' },
+        { src: '../assets/images/produto-automacoes.webp', title: 'Automação de Instagram', place: 'Criação → Aprovação → Postagem', note: 'Conteúdo no padrão da marca, aprovação em 1 clique no celular e publicação automática.' },
+        { src: '../assets/images/case-caravella-espaco.webp', title: 'Direção de Marca', place: 'Ambientação & Identidade', note: 'Cada projeto nasce adaptado ao posicionamento e público do negócio, nunca genérico.' },
+        { src: '../assets/images/case-murano-pergolado.webp', title: 'Engenharia & Obras', place: 'Portfólio Aplicado · Sorocaba/SP', note: 'Mostre entregas reais em detalhes para valorizar seu serviço.' },
         { src: '../assets/images/case-murano-varanda.webp', title: 'Conversão Mobile-First', place: 'Navegação Rápida 4G', note: 'Carregamento leve e leitura clara na palma da mão para quem decide pelo celular.' },
-        { src: '../assets/images/demos/editorial-ink-hero.webp', title: 'Vídeos Comerciais & Motion', place: 'Reels, Anúncios & Marca · Sob Consulta', note: 'Produções comerciais pensadas para prender atenção nos primeiros segundos e gerar cliques qualificados.' },
-        { src: '../assets/images/produto-mini-site-ikigai.webp', tall: true, title: 'Mini Site Profissional', place: 'Zero Implementação · R$ 69,90/mês', note: 'Sua central de links, catálogo e WhatsApp integrada perfeitamente ao Totem NFC e Connect Card sem taxa de entrada.' }
+        { src: '../assets/images/demos/editorial-ink-hero.webp', title: 'Vídeos Comerciais', place: 'Reels, Anúncios & Marca · Sob Consulta', note: 'Produções comerciais pensadas para prender atenção nos primeiros segundos e gerar cliques.' },
+        { src: '../assets/images/produto-mini-site-ikigai.webp', tall: true, title: 'Mini Site Profissional', place: 'Zero Implementação · R$ 69,90/mês', note: 'Sua central de links, catálogo e WhatsApp integrada ao Totem NFC e Connect Card sem taxa de entrada.' }
       ];
 
       const stage = document.getElementById('stage');
@@ -702,14 +654,12 @@
       const N = STILLS.length;
       const GA = Math.PI * (3 - Math.sqrt(5));
       const cards = [];
-      const gridFigs = [];
 
       let R = 360, persp = 1150, cw = 200;
-      let spin = 0, tilt = -4, camZ = 0, dragX = 0, dragY = 0, velX = 0, velY = 0;
+      let spin = 0, tilt = -4, camZ = 0, zoomProgress = 0, dragX = 0, dragY = 0, velX = 0, velY = 0;
       let focused = -1, litToken = 0, sourceCardEl = null;
       let lastW = 0, lastH = 0;
 
-      // Build Fibonacci Sphere Cards & Flat Grid
       for (let i = 0; i < N; i++) {
         const st = STILLS[i];
         const y = 1 - (i / (N - 1)) * 2;
@@ -728,6 +678,7 @@
         img.src = st.src;
         img.alt = st.title;
         img.loading = 'eager';
+        img.draggable = false;
         img.className = 'in';
         fig.appendChild(img);
         el.appendChild(fig);
@@ -740,12 +691,12 @@
         gImg.src = st.src;
         gImg.alt = st.title;
         gImg.loading = 'lazy';
+        gImg.draggable = false;
         const cap = document.createElement('figcaption');
         cap.textContent = st.title;
         gFig.appendChild(gImg);
         gFig.appendChild(cap);
         gridRows.appendChild(gFig);
-        gridFigs.push(gFig);
       }
 
       function layoutSphere(force) {
@@ -774,12 +725,7 @@
       }
 
       function frameLoop(singleFrame) {
-        const maxScroll = window.innerHeight * 0.16;
-        if (window.scrollY > maxScroll) window.scrollTo(0, maxScroll);
-        const p = Math.max(0, Math.min(1, maxScroll > 0 ? window.scrollY / maxScroll : 0));
-
-        const isDeep = p > 0.35;
-        document.body.classList.toggle('deep', isDeep);
+        const p = zoomProgress;
 
         if (!dragging && focused < 0) {
           dragX += velX;
@@ -793,27 +739,25 @@
           if (dragY > maxDy) { dragY = maxDy; velY = 0; }
         }
 
-        const camZTarget = p * Math.min(64, R * 0.12);
-        camZ += (camZTarget - camZ) * 0.075;
+        const camZTarget = p * Math.min(72, R * 0.14);
+        camZ += (camZTarget - camZ) * 0.085;
 
         const sx = tilt + dragY;
         const sy = spin + dragX;
 
         world.style.transform = 'translateZ(' + camZ.toFixed(2) + 'px) rotateY(' + sy.toFixed(3) + 'deg) rotateX(' + sx.toFixed(3) + 'deg)';
         headline.style.transform = 'rotateX(' + (-sx).toFixed(3) + 'deg) rotateY(' + (-sy).toFixed(3) + 'deg) translateZ(' + (R * 0.62).toFixed(2) + 'px)';
-        headline.style.opacity = Math.max(0, 1 - p * 0.55).toFixed(3);
+        headline.style.opacity = Math.max(0, 1 - p * 0.5).toFixed(3);
 
         const ry = sy * Math.PI / 180;
         const rx = sx * Math.PI / 180;
         const cy = Math.cos(ry), syR = Math.sin(ry);
         const cx = Math.cos(rx), sxR = Math.sin(rx);
         const near = persp * 0.66;
-        const shade = 1 - Math.min(1, p * 1.6);
+        const shade = 1 - Math.min(1, p * 1.4);
 
         for (let i = 0; i < N; i++) {
           const c = cards[i];
-          // Rotate vector by world pitch (rx) then world yaw (ry)
-          const y1 = c.y * cx - c.z * sxR;
           const z1 = c.y * sxR + c.z * cx;
           const zf = -c.x * syR + z1 * cy;
 
@@ -836,50 +780,37 @@
         if (!singleFrame) requestAnimationFrame(() => frameLoop(false));
       }
 
-      // Pointer Drag & Touch Disambiguation
+      // Travamento total de scroll/seleção no stage
+      stage.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+      stage.addEventListener('dragstart', (e) => e.preventDefault());
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomProgress = Math.max(0, Math.min(1, zoomProgress + e.deltaY * 0.0012));
+      }, { passive: false });
+
       let dragging = false, pointerId = null, startX = 0, startY = 0, lastPX = 0, lastPY = 0;
-      let touchPending = false, downCard = null, isCoarse = window.matchMedia('(pointer:coarse)').matches;
+      let downCard = null, isCoarse = window.matchMedia('(pointer:coarse)').matches;
 
       stage.addEventListener('pointerdown', (e) => {
         if (focused >= 0) return;
+        e.preventDefault();
         downCard = e.target.closest('.card');
         startX = lastPX = e.clientX;
         startY = lastPY = e.clientY;
         pointerId = e.pointerId;
         velX = 0; velY = 0;
-
-        if (e.pointerType === 'touch') {
-          touchPending = true;
-          dragging = false;
-        } else {
-          touchPending = false;
-          dragging = true;
-          try { stage.setPointerCapture(pointerId); } catch {}
-        }
+        dragging = true;
+        try { stage.setPointerCapture(pointerId); } catch {}
       });
 
       stage.addEventListener('pointermove', (e) => {
-        if (touchPending && e.pointerId === pointerId) {
-          const dx0 = Math.abs(e.clientX - startX);
-          const dy0 = Math.abs(e.clientY - startY);
-          if (dx0 + dy0 > 10) {
-            if (dy0 > dx0 * 1.15) {
-              touchPending = false;
-              downCard = null;
-              return;
-            }
-            touchPending = false;
-            dragging = true;
-            try { stage.setPointerCapture(pointerId); } catch {}
-          }
-        }
         if (!dragging || e.pointerId !== pointerId) return;
         const dx = e.clientX - lastPX;
         const dy = e.clientY - lastPY;
         lastPX = e.clientX;
         lastPY = e.clientY;
-        velX = dx * 0.13;
-        velY = -dy * 0.13;
+        velX = dx * 0.14;
+        velY = -dy * 0.14;
         dragX += velX;
         dragY = Math.max(-32 - tilt, Math.min(32 - tilt, dragY + velY));
       });
@@ -890,7 +821,6 @@
         const slop = isCoarse ? 14 : 6;
         const clickedCard = dist <= slop ? downCard : null;
         dragging = false;
-        touchPending = false;
         pointerId = null;
         downCard = null;
         if (clickedCard) openLightbox(Number(clickedCard.dataset.idx), clickedCard);
@@ -904,7 +834,6 @@
         openLightbox(Number(fig.dataset.idx), fig);
       });
 
-      // FLIP Lightbox
       function openLightbox(idx, sourceEl) {
         const st = STILLS[idx];
         if (!st) return;
@@ -968,7 +897,6 @@
 
       document.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', closeLightbox));
 
-      // Grid & Menu Controls
       function toggleGrid(forceState) {
         const next = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('gridview');
         document.body.classList.toggle('gridview', next);
@@ -998,7 +926,6 @@
         }
       });
 
-      // Custom Cursor (fine pointers only)
       if (!isCoarse && window.matchMedia('(hover:hover)').matches) {
         let tx = window.innerWidth / 2, ty = window.innerHeight / 2, cx = tx, cy = ty;
         window.addEventListener('pointermove', (e) => {
@@ -1014,19 +941,16 @@
         })();
       }
 
-      // Resize & Orientation Listeners
       window.addEventListener('resize', () => layoutSphere(false), { passive: true });
       window.addEventListener('orientationchange', () => setTimeout(() => layoutSphere(true), 220));
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', () => layoutSphere(true));
       }
 
-      // Instant Micro-Reveal (~0.6s)
       layoutSphere(true);
       frameLoop(true);
       requestAnimationFrame(() => {
         document.body.classList.add('revealed');
-        gridBtn.style.opacity = '';
       });
       requestAnimationFrame(() => frameLoop(false));
     })();

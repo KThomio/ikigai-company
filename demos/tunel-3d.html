@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IKIGAI COMPANY — Túnel Cinematográfico 3D</title>
+  <meta name="description" content="Demonstração interativa de Túnel Cinematográfico 3D no eixo Z com iluminação azul cobalto — IKIGAI COMPANY.">
+  <meta name="theme-color" content="#05070B">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#05070B;
+      --surface:#0D111A;
+      --ink:#F2F4F8;
+      --silver:#B8C0CC;
+      --cobalt:#2563EB;
+      --cobalt-bright:#3B82F6;
+      --border:rgba(242,244,248,0.16);
+      --pad:clamp(14px, 2.4vw, 30px);
+    }
+    *, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
+    html, body{
+      height:100%;
+      height:100dvh;
+      width:100%;
+      overflow:hidden;
+      overscroll-behavior:none;
+      position:fixed;
+      inset:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing:antialiased;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+    button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+    a{ color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+    img{ display:block; max-width:100%; user-select:none !important; -webkit-user-drag:none !important; }
+
+    /* Topbar 1 linha limpa */
+    .topbar{
+      position:fixed; top:0; left:0; right:0; z-index:50;
+      padding:calc(var(--pad) * 0.75 + env(safe-area-inset-top, 0px)) var(--pad);
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      pointer-events:none;
+    }
+    .topbar > *{ pointer-events:auto; }
+    .top-left{ display:flex; align-items:center; gap:8px; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      min-height:42px; padding:8px 13px; border-radius:0px; white-space:nowrap;
+      font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+      border:1px solid var(--border); background:rgba(13,17,26,0.84);
+      backdrop-filter:blur(10px); transition:border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover{ border-color:var(--cobalt-bright); }
+    .btn-cobalt{
+      background:var(--cobalt); border-color:var(--cobalt-bright); color:#fff;
+    }
+    .btn-cobalt:hover{ background:var(--cobalt-bright); }
+    @media (min-width:640px){
+      .btn{ font-size:12px; padding:10px 18px; min-height:44px; }
+    }
+
+    /* Atmosfera & Palco 3D Eixo Z */
+    #tunnel-stage{
+      position:fixed; inset:0; z-index:10;
+      perspective:860px;
+      perspective-origin:50% 50%;
+      overflow:hidden;
+      touch-action:none !important;
+      background:radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.28) 0%, rgba(10, 14, 24, 0.72) 38%, #05070B 74%);
+      cursor:grab;
+    }
+    #tunnel-stage:active{ cursor:grabbing; }
+    #tunnel-stage, #tunnel-stage *{
+      user-select:none !important;
+      -webkit-user-select:none !important;
+      -webkit-user-drag:none !important;
+      -webkit-touch-callout:none !important;
+    }
+
+    #tunnel-world{
+      position:absolute; top:50%; left:50%;
+      width:0; height:0;
+      transform-style:preserve-3d;
+    }
+
+    /* Anéis Arquitetônicos do Túnel */
+    .tunnel-ring{
+      position:absolute; top:0; left:0;
+      width:min(86vw, 820px);
+      height:min(58vh, 520px);
+      margin-left:calc(min(86vw, 820px) / -2);
+      margin-top:calc(min(58vh, 520px) / -2);
+      border:1px solid rgba(59, 130, 246, 0.16);
+      pointer-events:none;
+      will-change:transform, opacity;
+    }
+
+    /* Portais/Cards no Eixo Z */
+    .t-card{
+      position:absolute; top:0; left:0;
+      width:var(--tcw, 290px);
+      margin-left:calc(var(--tcw, 290px) / -2);
+      margin-top:calc(var(--tcw, 290px) * -0.4);
+      background:var(--surface);
+      border:1px solid rgba(242,244,248,0.18);
+      overflow:hidden;
+      cursor:pointer;
+      will-change:transform, opacity;
+      transition:border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .t-card.is-focal{
+      border-color:var(--cobalt-bright);
+      box-shadow:0 0 38px rgba(37, 99, 235, 0.36);
+    }
+    .t-card .pic{
+      width:100%; aspect-ratio:16 / 10; overflow:hidden; background:#090B10;
+    }
+    .t-card img{ width:100%; height:100%; object-fit:cover; }
+    .t-card .cap{
+      padding:10px 12px;
+      background:rgba(5,7,11,0.92);
+      border-top:1px solid rgba(255,255,255,0.08);
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+    }
+    .t-card .cap strong{
+      font-family:'Montserrat', sans-serif; font-size:12.5px; font-weight:700;
+      color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .t-card .cap span{
+      font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--cobalt-bright);
+      white-space:nowrap; shrink:0;
+    }
+
+    /* HUD Rodapé (1 mão no celular) */
+    .hud-bottom{
+      position:fixed; left:0; right:0; bottom:0; z-index:50;
+      padding:var(--pad) var(--pad) calc(var(--pad) + env(safe-area-inset-bottom, 0px));
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      pointer-events:none;
+    }
+    .hud-bottom > *{ pointer-events:auto; }
+    .hud-index{
+      font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.14em;
+      text-transform:uppercase; color:var(--silver);
+      padding:10px 14px; background:rgba(13,17,26,0.85); border:1px solid var(--border);
+    }
+    .hud-index b{ color:var(--cobalt-bright); }
+    .hud-nav{ display:flex; gap:8px; }
+
+    /* Modal de Detalhes */
+    #t-modal{
+      position:fixed; inset:0; z-index:90;
+      background:rgba(5,7,11,0.92); backdrop-filter:blur(10px);
+      display:flex; align-items:center; justify-content:center; padding:16px;
+      opacity:0; pointer-events:none; transition:opacity 0.28s ease;
+    }
+    #t-modal.open{ opacity:1; pointer-events:auto; }
+    .modal-box{
+      width:100%; max-width:560px; background:var(--surface);
+      border:1px solid var(--cobalt-bright); padding:20px;
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .modal-box img{ width:100%; aspect-ratio:16 / 10; object-fit:cover; border:1px solid var(--border); }
+    .modal-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .modal-head h2{ font-family:'Montserrat', sans-serif; font-size:20px; font-weight:700; }
+    .modal-cat{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--cobalt-bright); margin-top:3px; }
+    .modal-note{ font-size:13.5px; line-height:1.58; color:var(--silver); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-left">
+      <a href="../index.html#catalogo" class="btn">← Catálogo</a>
+      <a href="esfera-3d.html" class="btn">Esfera 3D</a>
+    </div>
+    <a id="top-wa" href="https://wa.me/5511943758597?text=Ol%C3%A1!%20Testei%20a%20Demo%20T%C3%BAnel%203D%20da%20IKIGAI%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener noreferrer" class="btn btn-cobalt">
+      Quero assim
+    </a>
+  </header>
+
+  <div id="tunnel-stage">
+    <div id="tunnel-world"></div>
+  </div>
+
+  <footer class="hud-bottom">
+    <div class="hud-index"><b id="hud-num">01</b> / 12 · TÚNEL 3D</div>
+    <div class="hud-nav">
+      <button type="button" id="btnPrev" class="btn">← Voltar</button>
+      <button type="button" id="btnNext" class="btn btn-cobalt">Avançar →</button>
+    </div>
+  </footer>
+
+  <div id="t-modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-box">
+      <img id="mImg" src="" alt="" draggable="false">
+      <div class="modal-head">
+        <div>
+          <h2 id="mTitle"></h2>
+          <div id="mCat" class="modal-cat"></div>
+        </div>
+        <button type="button" id="mClose" class="btn">✕</button>
+      </div>
+      <p id="mNote" class="modal-note"></p>
+      <a id="mWa" href="https://wa.me/5511943758597" target="_blank" rel="noopener noreferrer" class="btn btn-cobalt" style="width:100%;">
+        Quero um site 3D assim no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const WA = '5511943758597';
+      const ITEMS = [
+        { src: '../assets/images/demos/editorial-arquitetura.webp', title: 'Arquitetura em 3D', cat: 'Landing Page Alto Padrão', note: 'Fachadas e empreendimentos em profundidade cinematográfica direto no navegador do celular.' },
+        { src: '../assets/images/demos/editorial-produto.webp', title: 'Vitrine de Produto', cat: 'Lançamentos & Marcas', note: 'Apresentação de alto valor percebido com iluminação e foco imediato no produto.' },
+        { src: '../assets/images/produto-totem-nfc.webp', title: 'Totem NFC 15×10', cat: 'Produto Físico · R$ 120,00', note: 'Aproximou o celular no balcão, abriu seu WhatsApp ou Mini Site na hora.' },
+        { src: '../assets/images/demos/editorial-clinica.webp', title: 'Clínicas & Estética', cat: 'Agendamento Direto', note: 'Experiência visual refinada que transmite autoridade antes da consulta.' },
+        { src: '../assets/images/case-caravella-capa.webp', title: 'Studio Caravella', cat: 'Case Real · Sorocaba/SP', note: 'Página exclusiva desenhada para conversão rápida no celular.' },
+        { src: '../assets/images/produto-connect-card.webp', title: 'Connect Card NFC', cat: 'Cartão PVC · R$ 79,90', note: 'Cartão digital inteligente reutilizável para reuniões e eventos.' },
+        { src: '../assets/images/case-murano-capa.webp', title: 'Murano Vidraçaria', cat: 'Case Real · LP + Totem NFC', note: 'Obras reais integradas ao atendimento presencial com Totem NFC.' },
+        { src: '../assets/images/demos/editorial-gastronomia.webp', title: 'Gastronomia Boutique', cat: 'Experiência Visual', note: 'Direção editorial que desperta desejo imediato e leva à reserva.' },
+        { src: '../assets/images/produto-lp-caravella.webp', title: 'Landing Page Essencial', cat: 'A partir de R$ 599,00', note: 'Página enxuta e rápida no 4G focada em orçamentos no WhatsApp.' },
+        { src: '../assets/images/produto-automacoes.webp', title: 'Automação de Instagram', cat: '3 Etapas Automáticas', note: 'Conteúdo sob medida, aprovação em 1 clique no celular e postagem automática.' },
+        { src: '../assets/images/demos/editorial-ink-hero.webp', title: 'Vídeos Comerciais', cat: 'Reels & Anúncios', note: 'Produções comerciais pensadas para gerar cliques qualificados.' },
+        { src: '../assets/images/produto-mini-site-ikigai.webp', title: 'Mini Site Profissional', cat: 'R$ 69,90/mês · Zero Impl.', note: 'Central digital sem taxa de implementação integrada aos produtos NFC.' }
+      ];
+
+      const stage = document.getElementById('tunnel-stage');
+      const world = document.getElementById('tunnel-world');
+      const hudNum = document.getElementById('hud-num');
+      const modal = document.getElementById('t-modal');
+
+      const N = ITEMS.length;
+      const SPACING = 440;
+      const TOTAL = N * SPACING;
+      const patternX = [-0.9, 0.9, -0.7, 0.8, 0, -0.95, 0.85, -0.5, 0.65, -0.8, 0.75, 0];
+      const patternY = [-0.25, 0.2, 0.35, -0.3, -0.05, 0.25, -0.25, 0.3, -0.2, 0.15, -0.3, 0.05];
+
+      const rings = [];
+      for (let r = 0; r < 6; r++) {
+        const el = document.createElement('div');
+        el.className = 'tunnel-ring';
+        world.appendChild(el);
+        rings.push(el);
+      }
+
+      const cards = [];
+      ITEMS.forEach((it, i) => {
+        const el = document.createElement('article');
+        el.className = 't-card';
+        el.dataset.idx = String(i);
+        const pic = document.createElement('div');
+        pic.className = 'pic';
+        const img = document.createElement('img');
+        img.src = it.src;
+        img.alt = it.title;
+        img.loading = 'eager';
+        img.draggable = false;
+        pic.appendChild(img);
+
+        const cap = document.createElement('div');
+        cap.className = 'cap';
+        const st = document.createElement('strong');
+        st.textContent = it.title;
+        const sp = document.createElement('span');
+        sp.textContent = String(i + 1).padStart(2, '0');
+        cap.appendChild(st);
+        cap.appendChild(sp);
+
+        el.appendChild(pic);
+        el.appendChild(cap);
+        world.appendChild(el);
+        cards.push({ el, idx: i });
+      });
+
+      let camZ = 0, velZ = 0, targetZ = null;
+      let ptrX = 0, ptrY = 0, curPX = 0, curPY = 0;
+      let dragging = false, pointerId = null, startX = 0, startY = 0, lastY = 0, lastX = 0, downCard = null, suppressClick = false;
+      const isCoarse = window.matchMedia('(pointer:coarse)').matches;
+
+      function render() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const tcw = vw < 640 ? Math.min(250, Math.round(vw * 0.68)) : 310;
+        stage.style.setProperty('--tcw', tcw + 'px');
+
+        const spreadX = vw < 640 ? vw * 0.2 : Math.min(340, vw * 0.24);
+        const spreadY = vh * 0.16;
+
+        if (!dragging && !modal.classList.contains('open')) {
+          if (targetZ !== null) {
+            const diff = targetZ - camZ;
+            camZ += diff * 0.12;
+            if (Math.abs(diff) < 1.5) { camZ = targetZ; targetZ = null; }
+          } else {
+            camZ += velZ + 0.65;
+            velZ *= 0.92;
+            if (Math.abs(velZ) < 0.05) velZ = 0;
+          }
+        }
+
+        curPX += (ptrX - curPX) * 0.08;
+        curPY += (ptrY - curPY) * 0.08;
+
+        // Anéis de perspectiva
+        const ringSpan = 6 * SPACING;
+        rings.forEach((ring, r) => {
+          let rz = ((r * SPACING - camZ) % ringSpan + ringSpan) % ringSpan;
+          rz -= ringSpan - 320;
+          const op = rz < -2200 ? 0 : Math.max(0, Math.min(0.65, 1 + rz / 2200));
+          ring.style.transform = `translate3d(${(-curPX * 16).toFixed(1)}px, ${(-curPY * 12).toFixed(1)}px, ${rz.toFixed(1)}px)`;
+          ring.style.opacity = op.toFixed(3);
+        });
+
+        let focalIdx = 0;
+        let bestDist = Infinity;
+
+        cards.forEach((c, i) => {
+          let rawZ = ((i * SPACING - camZ) % TOTAL + TOTAL) % TOTAL;
+          let z = rawZ > 420 ? rawZ - TOTAL : rawZ;
+          // Mantém janela visível entre -2600 e +320
+          if (z < -2600) {
+            c.el.style.opacity = '0';
+            c.el.style.pointerEvents = 'none';
+            return;
+          }
+
+          const x = patternX[i] * spreadX - curPX * 26;
+          const y = patternY[i] * spreadY - curPY * 18;
+          const tiltY = -patternX[i] * 8;
+          const distToCam = Math.abs(z - 40);
+          if (distToCam < bestDist && z <= 220) {
+            bestDist = distToCam;
+            focalIdx = i;
+          }
+
+          let op = 1;
+          if (z < -1100) op = Math.max(0, 1 - (-z - 1100) / 1400);
+          if (z > 140) op = Math.max(0, 1 - (z - 140) / 180);
+
+          c.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${tiltY.toFixed(1)}deg)`;
+          c.el.style.opacity = op.toFixed(3);
+          c.el.style.pointerEvents = op > 0.12 ? 'auto' : 'none';
+          c.el.style.zIndex = String(Math.round(z + 3000));
+        });
+
+        cards.forEach((c, i) => c.el.classList.toggle('is-focal', i === focalIdx));
+        hudNum.textContent = String(focalIdx + 1).padStart(2, '0');
+
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+
+      stage.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+      stage.addEventListener('dragstart', (e) => e.preventDefault());
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        targetZ = null;
+        velZ += e.deltaY * 0.22;
+      }, { passive: false });
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (modal.classList.contains('open')) return;
+        e.preventDefault();
+        downCard = e.target.closest('.t-card');
+        dragging = true;
+        suppressClick = false;
+        targetZ = null;
+        pointerId = e.pointerId;
+        startX = lastX = e.clientX;
+        startY = lastY = e.clientY;
+        velZ = 0;
+        try { stage.setPointerCapture(pointerId); } catch {}
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        ptrX = (e.clientX / window.innerWidth - 0.5) * 2;
+        ptrY = (e.clientY / window.innerHeight - 0.5) * 2;
+        if (!dragging || e.pointerId !== pointerId) return;
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) suppressClick = true;
+        const dy = e.clientY - lastY;
+        const dx = e.clientX - lastX;
+        lastY = e.clientY; lastX = e.clientX;
+        const delta = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+        velZ = delta * 1.45;
+        camZ += velZ;
+      });
+
+      function endDrag(e) {
+        if (e.pointerId !== pointerId && pointerId !== null) return;
+        const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+        const slop = isCoarse ? 14 : 6;
+        const clicked = dist <= slop ? downCard : null;
+        dragging = false; pointerId = null; downCard = null;
+        if (clicked) { suppressClick = true; openModal(Number(clicked.dataset.idx)); }
+      }
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      world.addEventListener('click', (e) => {
+        if (suppressClick) { suppressClick = false; return; }
+        const card = e.target.closest('.t-card');
+        if (card) openModal(Number(card.dataset.idx));
+      });
+
+      document.getElementById('btnNext').addEventListener('click', () => {
+        targetZ = (targetZ !== null ? targetZ : camZ) + SPACING;
+      });
+      document.getElementById('btnPrev').addEventListener('click', () => {
+        targetZ = (targetZ !== null ? targetZ : camZ) - SPACING;
+      });
+
+      function openModal(idx) {
+        const it = ITEMS[idx];
+        if (!it) return;
+        document.getElementById('mImg').src = it.src;
+        document.getElementById('mImg').alt = it.title;
+        document.getElementById('mTitle').textContent = it.title;
+        document.getElementById('mCat').textContent = it.cat;
+        document.getElementById('mNote').textContent = it.note;
+        document.getElementById('mWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Olá! Vi "' + it.title + '" no Túnel 3D da IKIGAI e quero saber mais.');
+        modal.classList.add('open');
+      }
+      document.getElementById('mClose').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
+    })();
+  </script>
+</body>
+</html>

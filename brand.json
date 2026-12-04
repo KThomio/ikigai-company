@@ -20,8 +20,10 @@
       "slate": "#353840",
       "lightSurface": "#F5F6F8",
       "platinum": "#EAECEF",
-      "silver": "#C4C8D0",
-      "steel": "#8C919C",
+      "silver": "#B8C0CC",
+      "steel": "#7E8796",
+      "cobalt": "#2563EB",
+      "cobaltBright": "#3B82F6",
       "liveEmerald": "#10B981"
     },
     "typography": {
@@ -66,7 +68,7 @@
       "price": "Sob Consulta",
       "demos": [
         "demos/esfera-3d.html",
-        "demos/ink-portfolio.html"
+        "demos/tunel-3d.html"
       ]
     },
     {
