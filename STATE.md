@@ -1,11 +1,9 @@
 # STATE — IKIGAI COMPANY
+> Escudo Headroom ativo: manter sempre abaixo de 40 linhas.
 
-- **Fase:** V8.0 concluída — Visual "Site Caro" Azul Cobalto (`#2563EB`), Hero/Textos enxutos, Mini Site alinhado e Demos 3D Esfera + Túnel Z.
-- **Home & Catálogo (`index.html` + `lp/index.html`):**
-  - Hero compacto com aura azul cobalto (`Tecnologia física e digital para marcas de alto padrão.`).
-  - Barra de abas limpa (`Tudo`, `NFC`, `Mini Site`, `Sites & 3D`, `Automação`, `Vídeos`), sem preço dentro da aba `Mini Site`.
-  - Preço do Mini Site (`R$ 69,90 / mês`) em linha dedicada `whitespace-nowrap` sem quebra de linha; seção `Como Funciona` removida; `Projetos Entregues` em fundo escuro coeso.
-- **Demos 3D (`demos/esfera-3d.html` + `demos/tunel-3d.html`):**
-  - Travamento total no mobile (`touch-action: none`, `overscroll-behavior: none`, `100dvh`) e `user-select: none` + `draggable="false"` no PC (zero seleção azul).
-  - Nova Demo 02: Túnel Cinematográfico 3D no eixo Z com luz azul cobalto e navegação com 1 mão (`← Voltar` / `Avançar →`).
-- **QA:** Aprovado no Chrome Headless (`1440×900` e `375×812`) com `0` erros e `0` overflow.
+- **Fase Atual:** `V9.0 CONCLUÍDA E PUBLICADA` — Hero WebGL estilo Active Theory + Navegação exata com `Lenis`
+- **Entregue ✅:**
+  - [x] **Etapa 1:** Motor WebGL1 nativo `js/ikigai-hero-webgl.js` (`9000` Desktop / `3800` Mobile, morphing 3D `IKIGAI → NFC → 3D → AUTOMAÇÃO`, onda de choque no toque, `touch-action: pan-y`)
+  - [x] **Etapa 2:** Hero `100svh` 90% visual (mobile + PC) + Faixa Editorial 01B abaixo mantendo textos e CTAs
+  - [x] **Etapa 3:** Fix completo de todos os botões/menus (`#catalogo-top` não-sticky + sincronia `Lenis` + `gsap.set`, erro de posição `0px`) & espelho `lp/index.html`
+  - [x] **Etapa 4:** QA Chrome Headless (`1440×900`, `375×812`, `/lp/` — `0` erros, `0` overflow, `topDelta: 0` em todas as abas) + deploy `https://ikigai-company.vercel.app/`
